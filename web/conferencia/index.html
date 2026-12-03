@@ -1,0 +1,1254 @@
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Conferência Fundeb</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: coluna lateral fixa (anexar zip + parâmetros) e relatório técnico à direita; empilha no celular. */
+/* Identidade Tech Play Edu: roxo da marca, dourado de destaque, neutros verde-acinzentados, família IBM Plex. */
+:root {
+  --bg: #F2F5F5;
+  --surface: #FFFFFF;
+  --sunk: #E9EFF0;
+  --ink: #142428;
+  --muted: #4E6369;
+  --line: #D3DDDF;
+  --accent: #632D91;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #EDE4F7;
+  --flag: #8A6510;
+  --flag-soft: #F6ECCB;
+  --pos: #2F7A3C;
+  --neg: #B4382E;
+  --focus: #8A5BC4;
+  --font-display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E181B; --surface: #16242A; --sunk: #1E3037; --ink: #E3EBED; --muted: #A3B6BB; --line: #27393F;
+    --accent: #B892E6; --accent-ink: #1B0F2E; --accent-soft: #2F2146; --flag: #E0B93A; --flag-soft: #3A3115;
+    --pos: #6DBF7A; --neg: #E4766B; --focus: #C9A8F0; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E181B; --surface: #16242A; --sunk: #1E3037; --ink: #E3EBED; --muted: #A3B6BB; --line: #27393F;
+  --accent: #B892E6; --accent-ink: #1B0F2E; --accent-soft: #2F2146; --flag: #E0B93A; --flag-soft: #3A3115;
+  --pos: #6DBF7A; --neg: #E4766B; --focus: #C9A8F0; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; text-transform: uppercase; letter-spacing: .03em; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.logo { width: 150px; height: auto; display: block; }
+.doc-logo { height: 46px; width: auto; display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo, :root:not([data-theme="light"]) .doc-logo { filter: brightness(0) invert(1); } }
+:root[data-theme="dark"] .logo, :root[data-theme="dark"] .doc-logo { filter: brightness(0) invert(1); }
+.top { max-width: 1320px; margin: 0 auto; padding-block: 28px 18px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: end; justify-content: space-between; border-bottom: 2px solid var(--ink); }
+.top h1 { font-size: clamp(22px, 2.8vw, 30px); }
+.top .brandrow { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.top p { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
+.law { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.wrap { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; padding-top: 24px; }
+@media (max-width: 960px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+aside { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+@media (min-width: 961px) { aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); align-self: start; max-height: calc(100vh - 24px); overflow-y: auto; padding-right: 4px; } }
+.drop { border: 2px dashed var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 20px 18px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: background .15s; }
+.drop:hover, .drop.over { background: color-mix(in srgb, var(--accent-soft) 70%, var(--accent) 30%); }
+.drop:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.drop strong { font-family: var(--font-display); font-size: 16px; text-transform: uppercase; letter-spacing: .03em; color: var(--accent); }
+.drop small { color: var(--muted); }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.status { font-size: 13px; padding: 10px 12px; border-radius: 8px; background: var(--sunk); }
+.status.err { background: color-mix(in srgb, var(--neg) 14%, var(--surface)); color: var(--neg); }
+.status.sample { background: var(--flag-soft); color: var(--ink); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.panel > summary { list-style: none; cursor: pointer; padding: 12px 14px; font-family: var(--font-display); font-weight: 600; font-size: 13.5px; text-transform: uppercase; letter-spacing: .03em; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.panel > summary::-webkit-details-marker { display: none; }
+.panel > summary::after { content: "+"; font-size: 18px; color: var(--muted); }
+.panel[open] > summary::after { content: "–"; }
+.panel > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 10px; }
+.pbody { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.hint { font-size: 12.5px; color: var(--muted); margin: 0; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 8px; align-items: center; font-size: 13px; }
+.field label { min-width: 0; }
+.ente { width: 100%; font: inherit; font-size: 13px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.ente:focus { outline: 2px solid var(--accent); }
+.field input[type=text], .ftab input { width: 100%; font: inherit; font-variant-numeric: tabular-nums; text-align: right; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.field input:focus, .ftab input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.check { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; }
+.sub { font-family: var(--font-display); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 6px; }
+.ign { margin-top: 6px; } .ign summary { cursor: pointer; font-weight: 600; } .ign ul { margin: 4px 0 0 18px; padding: 0; } .ign li { margin: 2px 0; word-break: break-word; }
+.ldf { display: block; margin-bottom: 8px; } .ldf label { display: block; font-size: 12.5px; margin-bottom: 3px; } .ldf .ldm { color: var(--muted, #667); font-size: 11.5px; } .ldf select { width: 100%; font: inherit; font-size: 12.5px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.ftab { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.ftab th, .ftab td { padding: 3px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+.ftab td:nth-child(n+2) { width: 64px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; font-size: 12px; font-weight: 700; padding: 9px 14px; border-radius: 6px; border: 2px solid var(--accent); background: var(--surface); color: var(--accent); cursor: pointer; text-transform: uppercase; letter-spacing: .04em; transition: transform .08s ease, box-shadow .12s ease; }
+button.primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 2px 6px rgba(99,45,145,.35); }
+button:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(20,36,40,.18); }
+button:disabled:hover { transform: none; box-shadow: none; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+main { min-width: 0; }
+.report { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: clamp(18px, 3vw, 40px); display: flex; flex-direction: column; gap: 34px; }
+.rhead { display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+.rhead .kicker { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.rhead h2 { font-size: clamp(19px, 2.2vw, 24px); }
+.rhead .org { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+.rhead .org span { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; text-align: right; }
+.rhead .meta { color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+section h3 { font-size: 16px; display: flex; gap: 10px; align-items: baseline; }
+section h3 .n { font-family: var(--font-mono); font-size: 13px; color: var(--accent); font-weight: 500; min-width: 22px; }
+section h4 { font-family: var(--font-body); font-size: 12.5px; margin: 6px 0 0; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+section p, section li { max-width: 78ch; }
+section ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+table.t td:not(:first-child) { font-family: var(--font-mono); font-size: 12.5px; }
+table.t th, table.t td { padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.t thead th { background: var(--sunk); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); text-align: right; vertical-align: bottom; }
+table.t thead th:first-child, table.t td:first-child { text-align: left; white-space: normal; min-width: 180px; }
+table.t td { text-align: right; }
+table.t td.l { text-align: left; white-space: normal; min-width: 150px; }
+table.t tr.tot td { font-weight: 700; border-top: 2px solid var(--ink); }
+table.t tr.hl td { background: var(--accent-soft); }
+table.t tr.sub td { font-weight: 600; background: var(--sub-bg, rgba(99,45,145,.06)); }
+table.t tbody tr:last-child td { border-bottom: 0; }
+.pos { color: var(--pos); } .neg { color: var(--neg); } .na { color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.kpi { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.kpi .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.kpi .v { font-family: var(--font-mono); font-size: 21px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.kpi .d { font-size: 13px; font-variant-numeric: tabular-nums; }
+.kpi.main { border-color: var(--accent); background: var(--accent-soft); }
+.finding { border-left: 4px solid var(--flag); background: var(--flag-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; }
+.finding b:first-child { display: block; font-family: var(--font-body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--flag); margin-bottom: 4px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: var(--flag-soft); color: var(--flag); letter-spacing: .02em; vertical-align: middle; }
+.tag.ok { background: var(--accent-soft); color: var(--accent); }
+.note { font-size: 12.5px; color: var(--muted); }
+.progress { height: 4px; background: var(--sunk); border-radius: 4px; overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .1s; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Relatório no formato do modelo Tech Play Edu (Girau do Ponciano): sans, títulos roxos sublinhados, tabelas com cabeçalho lilás */
+.report { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 14px; line-height: 1.55; gap: 26px; }
+.report h2, .report h3, .report h4 { font-family: inherit; text-transform: none; letter-spacing: 0; }
+.rhead { border-bottom: 4px solid var(--accent); padding-bottom: 14px; gap: 0; }
+.rtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.rhead .kicker { font-size: 11.5px; letter-spacing: .03em; color: var(--muted); font-weight: 400; text-transform: uppercase; }
+.rhead h2 { font-size: clamp(21px, 2.5vw, 27px); color: var(--accent); font-weight: 700; line-height: 1.3; margin-top: 8px; text-wrap: balance; }
+.rsub { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+.rhead .doc-logo { height: 52px; flex: none; }
+section h3 { font-size: 18px; color: var(--accent); font-weight: 700; display: block; border-bottom: 2px solid var(--accent); padding-bottom: 6px; }
+section h3 .n { font: inherit; color: inherit; min-width: 0; }
+section h3 .n::after { content: ". "; }
+section h4 { font-size: 14px; color: var(--ink); text-transform: none; letter-spacing: 0; margin: 4px 0 0; }
+section p, section li { max-width: none; }
+.report .tw { border: 1px solid var(--line); border-radius: 0; }
+.report table.t { font-size: 13px; }
+.report table.t td:not(:first-child) { font-family: inherit; font-size: 13px; }
+.report table.t thead th { background: var(--accent-soft); color: var(--accent); text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 700; text-align: center; vertical-align: middle; white-space: normal; }
+.report table.t th, .report table.t td { border: 1px solid var(--line); padding: 6px 8px; }
+.report table.t td:first-child { min-width: 150px; }
+.report table.t tr.tot td { border-top: 1px solid var(--line); }
+.report table.t tr.subi td:first-child { padding-left: 20px; color: var(--muted); }
+.report .kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.report .kpi { border-radius: 6px; border-top: 3px solid var(--accent); }
+.report .kpi .l { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.report .kpi .v { font-family: inherit; font-size: 20px; font-weight: 700; color: var(--accent); }
+.report .kpi .d { font-size: 12px; color: var(--muted); }
+.report .kpi.main { background: none; border-color: var(--line); border-top-color: var(--accent); }
+.report .kpi.neg .v { color: var(--neg); } .report .kpi.pos .v { color: var(--pos); }
+.report .finding { border-left: 4px solid #D4A900; background: var(--flag-soft); border-radius: 0; }
+.report .finding strong:first-child { color: inherit; }
+figure.chart { margin: 0; background: #FFFFFF; border-radius: 6px; padding: 6px; }
+figure.chart svg { display: block; width: 100%; height: auto; }
+ol.met { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 6px; }
+.foot { font-size: 12px; color: var(--muted); }
+.law .voltar { color: var(--accent); font-weight: 700; text-decoration: none; } .law .voltar:hover { text-decoration: underline; }
+@media print { .law .voltar { display: none; } }
+@media print { @page { size: A4; margin: 16mm 14mm 18mm; @bottom-center { content: "Tech Play Edu · Fundeb · página " counter(page) "/" counter(pages); font: 9px Arial, sans-serif; color: #555; } } .report { border: 0; padding: 0; display: block; font-size: 12.5px; } .report > * + * { margin-top: 22px; } section { display: block; break-inside: auto; } section > * + * { margin-top: 10px; } .report .tw { overflow: visible; } .report table.t { font-size: 11px; } .report table.t td:not(:first-child) { font-size: 11px; } .report table.t th, .report table.t td { white-space: normal; padding: 4px 6px; } .report table.t td:first-child { min-width: 0; } thead { display: table-header-group; } figure.chart, .kpis, .finding, tr { break-inside: avoid; } h3 { break-after: avoid; } }
+</style>
+
+<header class="top">
+  <div class="brandrow">
+    <img class="logo" id="logo" src="data:image/png;base64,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" alt="Tech Play Edu.">
+    <div>
+    <div class="law"><a class="voltar" href="../">← Fundeb integrado</a> · Lei nº 14.113/2020 · Resoluções CIF · Censo Escolar/INEP</div>
+    <h1>Conferência Fundeb</h1>
+    <p>Anexe o zip com as listas do Educacenso (turmas, alunos e profissionais) das escolas da rede. O relatório técnico de conferência da previsão do Fundeb é montado na hora, no seu navegador.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside>
+    <label class="drop" id="drop" for="zipInput">
+      <strong>Anexar zip do Educacenso</strong>
+      <span>Arraste o arquivo aqui ou clique para escolher.</span>
+      <small>Aceita .zip com as planilhas “Relação de Turmas”, “Relação de Alunos” e “Relação de Profissionais” (inclusive zips dentro do zip). Nada é enviado para fora do navegador.</small>
+      <input type="file" id="zipInput" accept=".zip,application/zip">
+    </label>
+    <div class="progress" id="prog" hidden><i></i></div>
+    <datalist id="dlEntes"></datalist>
+    <div class="status" id="status"></div>
+
+    <details class="panel" id="pnlGeral" open>
+      <summary>Parâmetros de cálculo</summary>
+      <div class="pbody" id="pGeral"></div>
+    </details>
+    <details class="panel" id="pnlOf">
+      <summary>Oficial do ano anterior</summary>
+      <div class="pbody" id="pOf"></div>
+    </details>
+    <details class="panel" id="pnlDou">
+      <summary>Previsão Fundeb em Números 2027</summary>
+      <div class="pbody" id="pDou"></div>
+    </details>
+    <details class="panel" id="pnlLoc">
+      <summary>Localização diferenciada das escolas</summary>
+      <div class="pbody" id="pLoc"></div>
+    </details>
+    <details class="panel" id="pnlFat">
+      <summary>Fatores de ponderação</summary>
+      <div class="pbody" id="pFat"></div>
+    </details>
+    <div class="btns">
+      <button type="button" class="primary" id="bHtml">Baixar relatório (.html)</button>
+      <button type="button" id="bDocx">Baixar Word (.docx)</button>
+      <button type="button" id="bDocxAbnt">Word ABNT</button>
+      <button type="button" id="bPdf">PDF ABNT</button>
+      <button type="button" id="bXlsx">Baixar planilhas (.xlsx)</button>
+      <button type="button" id="bCopy">Copiar relatório</button>
+      <button type="button" id="bReset">Restaurar padrões</button>
+    </div>
+    <p class="hint" id="dlHint"></p>
+  </aside>
+
+  <main>
+    <article class="report" id="report"></article>
+  </main>
+</div>
+
+<script type="application/json" id="sampleData">{"censo":2026,"municipio":"Marechal Deodoro","uf":"AL","schools":[{"codigo":"27039099","nome":"CMEI ADELIA CAVALCANTE COSTA","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0.07734806629834254,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":28,"alunosLinhas":398,"mat":{"pre_parc":326,"ee_pre":36,"aee":36},"integral":0,"pcd":36,"ejaPris":0,"docentes":15,"temporarios":14},{"codigo":"27217582","nome":"CMEI CRIANCA FELIZ","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.39015151515151514,"resLDn":{"assentamento":1,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0.003787878787878788,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{"assentamento":1},"dependencia":"Municipal","files":{"turmas":1,"prof":1,"alunos":1},"turmas":21,"alunosLinhas":289,"mat":{"ee_pre":16,"aee":25,"creche_parc":133,"pre_parc":105,"ee_creche":9},"integral":0,"pcd":25,"ejaPris":0,"docentes":13,"temporarios":10},{"codigo":"27057330","nome":"CMEI CRISTINA SILVA DE LIMA","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.9782608695652174,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"turmas":1,"prof":1,"alunos":1},"turmas":11,"alunosLinhas":146,"mat":{"ee_pre":6,"aee":9,"pre_parc":61,"creche_parc":68,"ee_creche":2},"integral":0,"pcd":8,"ejaPris":0,"docentes":9,"temporarios":9},{"codigo":"27053962","nome":"CMEI MARIA DO SOCORRO ALVES SANTOS","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0.009852216748768473,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":32,"alunosLinhas":432,"mat":{"pre_int":126,"aee":26,"pre_parc":124,"creche_parc":138,"ee_pre":13,"ee_creche":5},"integral":126,"pcd":26,"ejaPris":0,"docentes":18,"temporarios":18},{"codigo":"27053750","nome":"CMEI MARIA IRENE DA SILVA","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.3182897862232779,"resLDn":{"assentamento":0,"tradicionais":125,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0.29691211401425177,"quilombola":0,"indigena":0},"matLD":{"tradicionais":125},"dependencia":"Municipal","files":{"turmas":1,"prof":1,"alunos":1},"turmas":30,"alunosLinhas":468,"mat":{"pre_parc":192,"ee_pre":25,"aee":46,"creche_parc":183,"ee_creche":21},"integral":0,"pcd":46,"ejaPris":0,"docentes":17,"temporarios":15},{"codigo":"27056201","nome":"CMEI MARIA JOSE ROCHA DA SILVA","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.7177914110429447,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"alunos":1,"prof":1,"turmas":1},"turmas":13,"alunosLinhas":181,"mat":{"pre_int":83,"aee":18,"creche_int":80},"integral":163,"pcd":18,"ejaPris":0,"docentes":10,"temporarios":10},{"codigo":"27057321","nome":"CMEI MARIA JURACY SOUTO BARROS","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0.00904977375565611,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":14,"alunosLinhas":234,"mat":{"creche_parc":207,"ee_creche":13,"aee":13},"integral":0,"pcd":13,"ejaPris":0,"docentes":10,"temporarios":10},{"codigo":"27039510","nome":"CMEI SONHO FELIZ","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0.046189376443418015,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"alunos":1,"prof":1,"turmas":1},"turmas":34,"alunosLinhas":489,"mat":{"pre_parc":228,"creche_parc":150,"ee_pre":35,"aee":55,"ee_creche":20},"integral":0,"pcd":55,"ejaPris":0,"docentes":24,"temporarios":21},{"codigo":"27039080","nome":"CMEI TANIA CAVALCANTE PLACIDO","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":1,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"turmas":1,"alunos":1,"prof":1},"turmas":22,"alunosLinhas":240,"mat":{"pre_parc":105,"ee_pre":25,"aee":31,"creche_parc":73,"ee_creche":6},"integral":0,"pcd":31,"ejaPris":0,"docentes":14,"temporarios":14},{"codigo":"27054993","nome":"CRECHE MUNICIPAL MANOEL PEDRO NETO","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.7630331753554502,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"turmas":1,"prof":1,"alunos":1},"turmas":18,"alunosLinhas":245,"mat":{"pre_parc":117,"creche_parc":60,"ee_pre":18,"aee":34,"ee_creche":16},"integral":0,"pcd":34,"ejaPris":0,"docentes":8,"temporarios":8},{"codigo":"27039102","nome":"ESCOLA DE 1º E 2º GRAUS PROFª Mª PETRONILA DE GOUVEIA","localizacao":"Urbana","campo":true,"campoRes":true,"campoLD":false,"locDif":"","loc":"1","pctRural":0.5967957276368492,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"turmas":1,"prof":1,"alunos":1},"turmas":46,"alunosLinhas":854,"mat":{"eja_fic":78,"ee_fund":30,"aee":41,"ee_eja":6,"ai":103,"af":466,"ef_int":64},"integral":64,"pcd":41,"ejaPris":0,"docentes":38,"temporarios":25},{"codigo":"27039153","nome":"ESCOLA DE 1º GRAU JOSE BISPO DA SILVA","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.9873417721518988,"resLDn":{"assentamento":0,"tradicionais":1,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0.0014064697609001407,"quilombola":0,"indigena":0},"matLD":{"tradicionais":1},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":45,"alunosLinhas":983,"mat":{"af":162,"ef_int":190,"ee_fund":76,"aee":82,"ai":282},"integral":190,"pcd":89,"ejaPris":0,"docentes":33,"temporarios":25},{"codigo":"27039331","nome":"ESCOLA MUNICIPAL ALTINA RIBEIRO TOLEDO","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":45,"alunosLinhas":1152,"mat":{"ee_fund":53,"aee":59,"ef_int":310,"af":84,"ai":335},"integral":310,"pcd":61,"ejaPris":0,"docentes":27,"temporarios":24},{"codigo":"27053695","nome":"ESCOLA MUNICIPAL CARLOS AVELINO DA SILVA","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0.19148936170212766,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"turmas":1,"prof":1,"alunos":1},"turmas":18,"alunosLinhas":302,"mat":{"eja_fic":83,"ef_int":198,"aee":21},"integral":198,"pcd":20,"ejaPris":0,"docentes":13,"temporarios":12},{"codigo":"27039188","nome":"ESCOLA MUNICIPAL D MARIA DE ARAUJO LOBO","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0.15112540192926044,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"prof":1,"alunos":1,"turmas":1},"turmas":40,"alunosLinhas":897,"mat":{"ee_fund":32,"aee":37,"af":359,"ef_int":231},"integral":231,"pcd":38,"ejaPris":0,"docentes":29,"temporarios":17},{"codigo":"27054039","nome":"ESCOLA MUNICIPAL DR CLAUDIO ROBERTO DA COSTA SANTOS","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0.032825322391559206,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":1,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0.0011723329425556857,"indigena":0},"matLD":{"quilombola":1},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":59,"alunosLinhas":1111,"mat":{"af":286,"ee_fund":61,"aee":62,"ef_int":195,"ai":310},"integral":195,"pcd":62,"ejaPris":0,"docentes":37,"temporarios":32},{"codigo":"27225550","nome":"ESCOLA MUNICIPAL DR JOVINIANO DE ALMEIDA RODAS","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0.10344827586206896,"resLDn":{"assentamento":2,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0.0021551724137931034,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{"assentamento":2},"dependencia":"Municipal","files":{"turmas":1,"prof":1,"alunos":1},"turmas":56,"alunosLinhas":1066,"mat":{"eja_fic":149,"ee_eja":8,"aee":56,"ee_fund":65,"af":483,"ef_int":82,"ai":141},"integral":82,"pcd":75,"ejaPris":0,"docentes":47,"temporarios":37},{"codigo":"27055426","nome":"ESCOLA MUNICIPAL EVERALDO PEREIRA LOPES","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.9869281045751634,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"turmas":1,"prof":1,"alunos":1},"turmas":19,"alunosLinhas":224,"mat":{"ef_int":41,"aee":26,"ai":29,"ee_fund":14,"pre_parc":46,"ee_pre":3,"ee_creche":3,"creche_parc":14,"creche_int":3},"integral":44,"pcd":26,"ejaPris":0,"docentes":10,"temporarios":8},{"codigo":"27039340","nome":"ESCOLA MUNICIPAL GOVERNADOR LUIZ CAVALCANTE","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0.06077348066298342,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":37,"alunosLinhas":647,"mat":{"ef_int":137,"ai":360,"ee_fund":46,"aee":52},"integral":137,"pcd":52,"ejaPris":0,"docentes":22,"temporarios":19},{"codigo":"27039285","nome":"ESCOLA MUNICIPAL JOAQUIM GAMA FILHO","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.6231884057971014,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":23,"alunosLinhas":432,"mat":{"ef_int":95,"aee":18,"ai":83,"pre_parc":62,"ee_pre":3,"ee_fund":6,"creche_parc":26,"ee_creche":1},"integral":95,"pcd":18,"ejaPris":0,"docentes":16,"temporarios":16},{"codigo":"27039307","nome":"ESCOLA MUNICIPAL JONAS DE OLIVEIRA PINTO","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.9557522123893806,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"prof":1,"alunos":1,"turmas":1},"turmas":9,"alunosLinhas":117,"mat":{"ef_int":31,"eja":22,"ai":29,"aee":4,"pre_parc":17,"ee_pre":2,"creche_parc":11,"ee_creche":1},"integral":31,"pcd":4,"ejaPris":0,"docentes":8,"temporarios":8},{"codigo":"27056295","nome":"ESCOLA MUNICIPAL JOSE RONALT DE SENA","localizacao":"Urbana","campo":true,"campoRes":true,"campoLD":false,"locDif":"","loc":"1","pctRural":0.8488372093023255,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"turmas":1,"alunos":1,"prof":1},"turmas":30,"alunosLinhas":532,"mat":{"ai":329,"ef_int":66,"ee_fund":34,"aee":37},"integral":66,"pcd":36,"ejaPris":0,"docentes":17,"temporarios":17},{"codigo":"27039501","nome":"ESCOLA MUNICIPAL LIDIA RODRIGUES DE OLIVEIRA","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":1,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"alunos":1,"turmas":1,"prof":1},"turmas":6,"alunosLinhas":97,"mat":{"ee_fund":9,"aee":14,"ai":50,"ef_int":24},"integral":24,"pcd":14,"ejaPris":0,"docentes":5,"temporarios":5},{"codigo":"27039293","nome":"ESCOLA MUNICIPAL MANOEL MESSIAS DOS SANTOS","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0.13186813186813187,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":31,"alunosLinhas":470,"mat":{"af":158,"ee_fund":27,"aee":38,"ef_int":107,"ai":72},"integral":107,"pcd":40,"ejaPris":0,"docentes":20,"temporarios":16},{"codigo":"27039250","nome":"ESCOLA MUNICIPAL MARIA QUINO DE SOUZA","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.903353057199211,"resLDn":{"assentamento":1,"tradicionais":1,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0.0019723865877712033,"tradicionais":0.0019723865877712033,"quilombola":0,"indigena":0},"matLD":{"assentamento":1,"tradicionais":1},"dependencia":"Municipal","files":{"turmas":1,"prof":1,"alunos":1},"turmas":32,"alunosLinhas":610,"mat":{"ef_int":203,"aee":77,"ai":302,"ee_fund":1},"integral":203,"pcd":78,"ejaPris":0,"docentes":17,"temporarios":16},{"codigo":"27039404","nome":"ESCOLA MUNICIPAL PREFEITO EDIVAL LEMOS SANTOS","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0.21164772727272727,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":34,"alunosLinhas":747,"mat":{"ef_int":470,"aee":41,"ai":223,"ee_fund":11},"integral":470,"pcd":42,"ejaPris":0,"docentes":31,"temporarios":27},{"codigo":"27039161","nome":"ESCOLA MUNICIPAL PROFESSORA ADELINA DE CARVALHO MELO","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.6485623003194888,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":3,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0.009584664536741214,"indigena":0},"matLD":{"quilombola":3},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":25,"alunosLinhas":405,"mat":{"eja_fic":22,"ee_fund":15,"af":95,"ef_int":135,"aee":19,"ai":44,"ee_eja":1},"integral":135,"pcd":20,"ejaPris":0,"docentes":25,"temporarios":16},{"codigo":"27039480","nome":"ESCOLA MUNICIPAL PROFESSORA ELEUZA GALVAO RODAS","localizacao":"Urbana","campo":false,"campoRes":false,"campoLD":false,"locDif":"","loc":"0","pctRural":0.0547945205479452,"resLDn":{"assentamento":0,"tradicionais":2,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0.00684931506849315,"quilombola":0,"indigena":0},"matLD":{"tradicionais":2},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":22,"alunosLinhas":339,"mat":{"ee_fund":15,"ef_int":143,"aee":20,"ai":134},"integral":143,"pcd":23,"ejaPris":0,"docentes":15,"temporarios":11},{"codigo":"27039323","nome":"ESCOLA MUNICIPAL PROFESSORA LUCAS","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.5660919540229885,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"prof":1,"turmas":1,"alunos":1},"turmas":26,"alunosLinhas":373,"mat":{"eja_fic":32,"ee_eja":3,"aee":24,"ee_fund":17,"ef_int":115,"ai":181},"integral":115,"pcd":27,"ejaPris":0,"docentes":14,"temporarios":12},{"codigo":"27039048","nome":"NUCLEO DE EDUCACAO INFANTIL OCTAVIO TEIXEIRA","localizacao":"Rural","campo":true,"campoRes":false,"campoLD":false,"locDif":"","loc":"1","pctRural":0.9508196721311475,"resLDn":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"resLDpct":{"assentamento":0,"tradicionais":0,"quilombola":0,"indigena":0},"matLD":{},"dependencia":"Municipal","files":{"alunos":1,"turmas":1,"prof":1},"turmas":7,"alunosLinhas":67,"mat":{"pre_int":46,"aee":6,"creche_int":15},"integral":61,"pcd":6,"ejaPris":0,"docentes":7,"temporarios":6}],"counts":{"pre_int|1":129,"aee|0":1027,"creche_int|1":98,"pre_parc|1":705,"ee_pre|1":98,"creche_parc|1":568,"ee_creche|1":59,"ee_fund|1":202,"ai|1":1434,"ef_int|1":963,"eja_fic|0":232,"ef_int|0":1872,"ee_fund|0":310,"pre_parc|0":678,"creche_parc|0":495,"ee_pre|0":84,"ee_creche|0":38,"eja|1":22,"pre_int|0":126,"eja_fic|1":132,"af|1":723,"af|q":2,"ef_int|q":2,"ee_eja|1":10,"ai|0":1573,"af|0":1368,"ee_eja|0":8},"countsEsp":{"pre_int|1":18,"creche_int|1":6,"ef_int|1":128,"ef_int|0":95,"pre_int|0":8},"ldSeg":{"pre_parc|1":{"tradicionais":20},"creche_parc|1":{"tradicionais":93,"assentamento":1},"ee_creche|1":{"tradicionais":10},"ee_pre|1":{"tradicionais":2},"af|q":{"quilombola":2},"ef_int|q":{"quilombola":2},"ef_int|1":{"tradicionais":1},"ai|1":{"tradicionais":3,"assentamento":2},"af|1":{"assentamento":1}},"ldAluno":true,"countsSemSoma":{"pre_int|1":129,"aee|0":1027,"creche_int|1":95,"pre_parc|1":705,"ee_pre|1":98,"creche_parc|1":571,"ee_creche|1":59,"ee_fund|1":294,"ai|1":1708,"ef_int|1":380,"eja_fic|0":232,"ef_int|0":906,"ee_fund|0":331,"pre_parc|0":678,"creche_parc|0":495,"ee_pre|0":84,"ee_creche|0":38,"eja|1":22,"pre_int|0":126,"eja_fic|1":132,"af|1":940,"af|q":4,"ee_eja|1":10,"ai|0":1810,"af|0":2076,"ee_eja|0":8},"nEsc":11931,"nTurmas":833,"flags":{"duplicados":[{"escolas":["CMEI SONHO FELIZ","CMEI MARIA JURACY SOUTO BARROS"]},{"escolas":["ESCOLA MUNICIPAL PROFESSORA ADELINA DE CARVALHO MELO","ESCOLA DE 1º E 2º GRAUS PROFª Mª PETRONILA DE GOUVEIA"]},{"escolas":["CMEI CRISTINA SILVA DE LIMA","CMEI CRIANCA FELIZ"]},{"escolas":["ESCOLA DE 1º GRAU JOSE BISPO DA SILVA","ESCOLA DE 1º E 2º GRAUS PROFª Mª PETRONILA DE GOUVEIA"]}],"soAEE":3,"soAC":2,"semTurma":0,"multi":18,"eiUnificada":0,"hosp":7,"transtSemDef":230,"integralPorAEE":109,"integralPorAC":1445,"eeIntegral":255,"outrosSeg":[],"indigenaQuilombola":137,"idadeForaEtapa":2},"turmaFlags":{"salaAnexa":43,"alternancia":1,"classeEspecial":0,"bilingue":0,"naoPresencial":0,"aee":234,"ac":90,"esc":509},"nAlunos":11936,"prof":{"total":1322,"docentes":501,"temporarios":414,"apoio":612,"auxiliares":161,"superior":423},"limiar":35}</script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="engine.js"></script>
+<script src="export-abnt.js"></script>
+<script src="export-docx.js"></script>
+<script>
+(function () {
+'use strict';
+var E = window.FundebEngine;
+
+// ---------- formatação ----------
+var fBRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+var fBRL2 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+var fN0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+var fN1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+var fN2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+var fN6 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 6 });
+function ok(v) { return v != null && isFinite(v); }
+function brl(v) { return ok(v) ? fBRL.format(v) : '<span class="na">—</span>'; }
+function brl2(v) { return ok(v) ? fBRL2.format(v) : '<span class="na">—</span>'; }
+function n0(v) { return ok(v) ? fN0.format(v) : '<span class="na">—</span>'; }
+function n1(v) { return ok(v) ? fN1.format(v) : '<span class="na">—</span>'; }
+function pct(v) { return ok(v) ? (v >= 0 ? '+' : '') + fN1.format(v * 100) + '%' : '<span class="na">—</span>'; }
+function sgn(v, fmt) { if (!ok(v)) return '<span class="na">—</span>'; if (Math.abs(v) < 0.5) v = 0; var c = v > 0.5 ? 'pos' : (v < -0.5 ? 'neg' : ''); return '<span class="' + c + '">' + (v > 0 ? '+' : '') + fmt(v) + '</span>'; }
+function dBRL(v) { return sgn(v, function (x) { return fBRL.format(x); }); }
+function dN(v) { return sgn(v, function (x) { return fN0.format(x); }); }
+function dN1(v) { return sgn(v, function (x) { return fN1.format(x); }); }
+function rel(a, b) { return ok(a) && ok(b) && b !== 0 ? a / b - 1 : null; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function parseBR(s) {
+  if (s == null) return null; s = String(s).trim().replace(/[R$\s%]/g, '');
+  if (!s) return null;
+  if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+  else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '');
+  var v = Number(s); return isFinite(v) ? v : null;
+}
+function fmtIn(v, dec) { if (!ok(v)) return ''; if (dec === 'ano') return String(v); return new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: dec == null ? 2 : dec }).format(v); }
+
+// ---------- parâmetros ----------
+var ESTADOS_VAAF = ['AL', 'AM', 'BA', 'CE', 'MA', 'PA', 'PB', 'PE', 'PI']; // usado só se a base nacional não carregar
+var NAC = { vaafMin: 5962.79, vaatMin: 10194.38, fonte: 'Portaria Interministerial MEC/MF nº 14, de 29/12/2025' };
+function portL() { return (BASE && BASE.raw.portaria) || 'Portaria Interministerial MEC/MF nº 14/2025'; }
+function portC() { return (BASE && BASE.raw.portariaCurta) || 'Portaria nº 14/2025'; }
+function portS() { return (BASE && BASE.raw.portariaSigla) || 'P14'; }
+var UFCOD = { RO: 11, AC: 12, AM: 13, RR: 14, PA: 15, AP: 16, TO: 17, MA: 21, PI: 22, CE: 23, RN: 24, PB: 25, PE: 26, AL: 27, SE: 28, BA: 29, MG: 31, ES: 32, RJ: 33, SP: 35, PR: 41, SC: 42, RS: 43, MS: 50, MT: 51, GO: 52, DF: 53 };
+// Valores exatos da portaria (substituem os da base nacional, que são recalculados)
+var PRESETS = {
+  '2704708': {
+    nse: 1.015071, drec: 1.031945
+  },
+  '2701605': {
+    locDif: { '27000915': 'quilombola', '27001296': 'quilombola', '27000940': 'quilombola' },
+    locDifFonte: 'O Painel Censo (DOU) 2026 do INEP mostra 123 matrículas de anos iniciais, 48 de EJA e 4 de AEE em escola de comunidade quilombola na rede municipal. As três escolas marcadas somam 121 de anos iniciais, 47 de EJA e 3 de AEE nas listas, e a maioria dos seus alunos mora em área quilombola.'
+  }
+};
+var BIGK = E.BIG.map(function (b) { return b.key; });
+var BASE = null; // base nacional por código IBGE
+var BASE_GRP = ['creche', 'pre', 'ai', 'af', 'ef_int', 'outros', 'eja', 'outros', 'ee', 'aee'];
+function loadBase() {
+  return fetch('base-municipios.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (b) {
+    var byCod = {}, byName = {}, ix = {};
+    b.campos.forEach(function (c, i) { ix[c] = i; });
+    b.linhas.forEach(function (r) {
+      var o = {}; b.campos.forEach(function (c, i) { o[c] = r[i]; });
+      byCod[o.cod] = o;
+      if (o.dep === 'M') byName[E.norm(o.nome.replace(/\s-\s[A-Z]{2}$/, '')) + '|' + o.uf] = o;
+    });
+    BASE = { raw: b, byCod: byCod, byName: byName, param: b.param, uf: b.uf, fonte: b.fonte };
+    var dl = document.getElementById('dlEntes');
+    if (dl) dl.innerHTML = b.linhas.map(function (r) { return '<option value="' + esc(r[ix.nome]) + ' · ' + r[ix.cod] + '"></option>'; }).join('');
+    // a base por segmento é necessária antes de montar os parâmetros (retirada das conveniadas)
+    return fetch('base-segmentos.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (sg) {
+      SEGB = sg; return BASE;
+    }).catch(function () { SEGB = null; return BASE; });
+  });
+}
+function findEnte(R) {
+  if (!BASE || !R) return null;
+  var dep = R.schools && R.schools[0] ? E.norm(R.schools[0].dependencia) : 'municipal';
+  if (/estadual/.test(dep) && UFCOD[R.uf]) return BASE.byCod[UFCOD[R.uf]] || null;
+  return BASE.byName[E.norm(R.municipio) + '|' + R.uf] || null;
+}
+var fF4 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+var SEGB = null; // matrículas por segmento de ponderação (Censo anterior e atual) por código IBGE
+var LOCN = { u: 'urbano', c: 'campo', i: 'indígena', q: 'quilombola' };
+function bigOfSeg(g) { g = g.replace(/_conv$/, ''); if (g === 'eja_fic' || g === 'eja_med') return 'eja'; if (g === 'prof' || g === 'em' || g === 'em_int') return 'outros'; return (E.GROUPS.filter(function (x) { return x.key === g; })[0] || { big: 'outros' }).big; }
+var FNDE_NOME = {
+  creche_int: 'Creche Integral Pública', creche_parc: 'Creche Parcial Pública', pre_int: 'Pré-Escola Integral Pública', pre_parc: 'Pré-Escola Parcial Pública',
+  ai: 'Anos Iniciais Fundamental', af: 'Anos Finais Fundamental', ef_int: 'Ensino Fundamental Integral', em: 'Ensino Médio Parcial', em_int: 'Ensino Médio Integral',
+  eja: 'EJA Fundamental', eja_med: 'EJA Médio', eja_prof: 'EJA Médio Integrado à Ed. Profissional', ee_creche: 'Educação Especial - Creche', ee_pre: 'Educação Especial - Pré-Escola', ee_fund: 'Educação Especial - Fundamental',
+  ee_eja: 'Educação Especial - EJA Fundamental', ee_em: 'Educação Especial - Médio', aee: 'AEE - Diferentes etapas'
+};
+function segTable(C) {
+  // linhas por segmento do FNDE: Portaria (Censo anterior), painel DOU do Fundeb em Números (Censo atual) e listas
+  var rows = {}, order = [];
+  function row(k) {
+    if (rows[k]) return rows[k];
+    var g = k.split('|')[0], loc = k.split('|')[1], esp = /_esp/.test(g), g0 = g.replace(/_conv$/, '').replace(/_esp$/, '');
+    var lab = (FNDE_NOME[g0] || groupLabel(g0)) + (loc === 'c' ? ' Campo' : loc === 'i' ? ' Indígena' : loc === 'q' ? ' Quilombola' : '') + (esp ? ' Especial' : '');
+    var r = rows[k] = { k: k, g: g, big: bigOfSeg(g0), label: lab, fa: null, ft: null, of: null, dou: null, lst: 0 };
+    order.push(k); return r;
+  }
+  var det = SEGB && P.cod != null ? SEGB.entes[String(P.cod)] : null;
+  if (SEGB) SEGB.segs.forEach(function (sg) { var r = row(sg[0]); r.label = sg[1]; r.fa = sg[2]; r.ft = sg[3]; });
+  if (det) det.forEach(function (x) { var r = rows[SEGB.segs[x[0]][0]]; r.of = x[1]; r.dou = x[2]; });
+  var esp = R.countsEsp || {};
+  Object.keys(R.counts).forEach(function (ck) {
+    var p = ck.split('|'), g = p[0] === 'eja_fic' ? 'eja' : p[0] === 'eja_prof' ? 'prof' : p[0], l = E.NO_CAMPO[p[0]] ? '0' : p[1];
+    var loc = l === '1' ? 'c' : l === 'i' ? 'i' : l === 'q' ? 'q' : 'u';
+    var nE = esp[ck] || 0, n = R.counts[ck] - nE;
+    var f = P.fatores[p[0]] || [1, 1], m = l === '1' ? P.fatorCampo : (l === 'i' || l === 'q') ? E.LOC_IQ : 1;
+    [[g, n], [g + '_esp', nE]].forEach(function (x) {
+      if (!x[1]) return;
+      var r = row(x[0] + '|' + loc); r.lst += x[1]; r.faL = f[0] * m; r.ftL = f[1] * m;
+    });
+  });
+  var list = order.map(function (k) { return rows[k]; }).filter(function (r) { return r.lst || r.of || r.dou; });
+  list.forEach(function (r) { if (r.faL != null) { r.fa = r.faL; r.ft = r.ftL; } });
+  return { rows: list, hasBase: !!det };
+}
+function matFromBase(arr) {
+  var o = {}; if (!arr) return o;
+  arr.forEach(function (v, i) { var k = BASE_GRP[i]; o[k] = (o[k] || 0) + (v || 0); });
+  return o;
+}
+function defaults(R, cod) {
+  var ente = cod && BASE ? BASE.byCod[cod] : findEnte(R);
+  var censo = R ? R.censo : 2026;
+  var uf = ente ? ente.uf : (R ? R.uf : '');
+  var ufp = BASE && BASE.uf[uf];
+  var pre = ente ? (PRESETS[String(ente.cod)] || {}) : {};
+  var bp = BASE ? BASE.param : null;
+  var P = {
+    anoAnterior: censo, anoAlvo: censo + 1,
+    cod: ente ? ente.cod : null, enteNome: ente ? ente.nome : '', fromBase: !!ente,
+    recebeVAAF: ufp ? ufp.cvf27 > 0 : ESTADOS_VAAF.indexOf(uf) >= 0,
+    vaafMin: bp ? +bp.vaafmin27.toFixed(2) : NAC.vaafMin, vaatMin: bp ? +bp.vaatmin27.toFixed(2) : NAC.vaatMin,
+    vaafMinAnt: bp && bp.vaafmin26 ? bp.vaafmin26 : NAC.vaafMin, vaatMinAnt: bp && bp.vaatmin26 ? bp.vaatmin26 : NAC.vaatMin,
+    vaafEstadual: ufp && !(ufp.cvf27 > 0) ? +ufp.vaafe27.toFixed(2) : null,
+    nse: pre.nse || (ente ? ente.nse : 1), drec: pre.drec || (ente ? ente.drec : 1), fatorCampo: 1.15, limiar: 35, locDif: pre.locDif ? Object.assign({}, pre.locDif) : {}, locDifFonte: pre.locDifFonte || '', ldAluno: true, vaatElegivel: true,
+    rtAlvo: ente ? ente.rt27 : null, vaarAlvo: null,
+    shareManual: ufp && ufp.cvf27 > 0 ? ufp.cvf27 / ufp.fe27 : null,
+    of: { contrib: null, complVAAF: null, complVAAT: null, vaar: null, vaatAntes: null, mpf: null, mpt: null, rt: null },
+    dou: { fundo: null, complVAAF: null, complVAAT: null, vaar: null, mpf: null, mpt: null, rt: null, vaatAntes: null },
+    ofMat: {}, douMat: {},
+    fatores: JSON.parse(JSON.stringify(E.DEFAULT_FACTORS)),
+    preset: !!pre.of, presetFonte: pre.fonte || ''
+  };
+  if (ente) {
+    P.of = { contrib: ente.F26, complVAAF: ente.cvaaf26, complVAAT: ente.vaat26, vaar: ente.vaar26, vaatAntes: ente.vaatAntes26, mpf: ente.mp25, mpt: ente.npT26, rt: ente.rt26 };
+    P.dou = { fundo: ente.fundo27, complVAAF: ente.cvaaf27, complVAAT: ente.vaat27, vaar: ente.vaar27, mpf: ente.mp26, mpt: ente.npT27, rt: ente.rt27, vaatAntes: ente.vaatAntes27 };
+    P.ofMat = matFromBase(ente.mat25); P.douMat = matFromBase(ente.mat26);
+  }
+  if (pre.of) Object.assign(P.of, pre.of);
+  P.excluirConv = true;
+  applyConv(P);
+  return P;
+}
+// Rede contra rede: os dados do FNDE do ente incluem as matrículas de instituições conveniadas, que não estão nas listas
+// (só vêm escolas da rede). Retira essas matrículas, e o peso delas, dos dados oficiais e da previsão.
+function applyConv(P) {
+  P.conv = null;
+  if (!SEGB || P.cod == null || P.excluirConv === false) return;
+  var det = SEGB.entes[String(P.cod)]; if (!det) return;
+  var nse = ok(P.nse) ? P.nse : 1, drec = ok(P.drec) ? P.drec : 1;
+  var cv = { of: { n: 0, mat: {}, mpf: 0, mpt: 0 }, dou: { n: 0, mat: {}, mpf: 0, mpt: 0 } };
+  det.forEach(function (x) {
+    var sg = SEGB.segs[x[0]], g = sg[0].split('|')[0]; if (!/_conv$/.test(g)) return;
+    var big = bigOfSeg(g.replace(/_conv$/, '').replace(/_esp$/, '')), fa = sg[2] || 0, ft = sg[3] || 0;
+    [['of', x[1] || 0], ['dou', x[2] || 0]].forEach(function (q) {
+      var c = cv[q[0]], n = q[1]; if (!n) return;
+      c.n += n; c.mat[big] = (c.mat[big] || 0) + n; c.mpf += n * fa * nse * drec; c.mpt += n * ft * nse;
+    });
+  });
+  if (!cv.of.n && !cv.dou.n) return;
+  P.conv = cv;
+  function adj(mat, fin, c, vaatMin, mpfKey, mptKey) {
+    Object.keys(c.mat).forEach(function (k) { if (ok(mat[k])) mat[k] = Math.max(0, mat[k] - c.mat[k]); });
+    var mpf0 = fin[mpfKey], mpt0 = fin[mptKey];
+    if (ok(mpf0) && mpf0 > 0) {
+      var r = Math.max(0, mpf0 - c.mpf) / mpf0;
+      ['contrib', 'fundo', 'complVAAF'].forEach(function (k) { if (ok(fin[k])) fin[k] = fin[k] * r; });
+      fin[mpfKey] = mpf0 - c.mpf;
+    }
+    if (ok(mpt0) && mpt0 > 0) {
+      var rt = ok(fin.rt) ? fin.rt : (ok(fin.vaatAntes) ? fin.vaatAntes * mpt0 : null);
+      fin[mptKey] = mpt0 - c.mpt;
+      if (ok(rt) && fin[mptKey] > 0) {
+        fin.rt = rt; fin.vaatAntes = rt / fin[mptKey];
+        if (ok(fin.complVAAT) && ok(vaatMin)) fin.complVAAT = fin.complVAAT > 0 ? Math.max(0, vaatMin * fin[mptKey] - rt) : 0;
+      }
+    }
+  }
+  adj(P.ofMat, P.of, cv.of, P.vaatMinAnt, 'mpf', 'mpt');
+  adj(P.douMat, P.dou, cv.dou, P.vaatMin, 'mpf', 'mpt');
+}
+function storeKey(R) { return 'fundeb-params-v6:' + (R ? E.norm(R.municipio) + '|' + R.uf + '|' + R.censo : 'x'); }
+function saveParams() { if (isSample) return; try { localStorage.setItem(storeKey(R), JSON.stringify(P)); } catch (e) {} }
+function loadParams(R) {
+  var P0 = defaults(R);
+  try { var s = localStorage.getItem(storeKey(R)); if (s) { var o = JSON.parse(s); return Object.assign(P0, o, { fatores: Object.assign(P0.fatores, o.fatores || {}) }); } } catch (e) {}
+  return P0;
+}
+function enteFromInput(v) { var m = String(v || '').match(/(\d{2,7})\s*$/); return m && BASE && BASE.byCod[+m[1]] ? +m[1] : null; }
+
+// ---------- estado ----------
+var R = null, P = null, detail = null, isSample = true, fileName = '';
+
+// ---------- formulário ----------
+function fld(id, label, val, dec, title) {
+  return '<div class="field"' + (title ? ' title="' + esc(title) + '"' : '') + '><label for="' + id + '">' + label + '</label><input type="text" inputmode="decimal" id="' + id + '" value="' + fmtIn(val, dec) + '"></div>';
+}
+function chk(id, label, val) { return '<label class="check"><input type="checkbox" id="' + id + '"' + (val ? ' checked' : '') + '> ' + label + '</label>'; }
+function buildForm() {
+  var g = '';
+  g += '<p class="hint">Valores marcados como premissa podem ser trocados. Os cálculos se refazem a cada alteração.</p>';
+  g += '<div class="sub">Ente (base nacional)</div><input type="text" id="p-ente" list="dlEntes" class="ente" placeholder="Digite o município ou código IBGE" value="' + esc(P.cod ? P.enteNome + ' · ' + P.cod : '') + '">';
+  g += '<p class="hint" id="enteHint">' + (P.cod ? 'Oficial ' + P.anoAnterior + ', previsão do Fundeb em Números ' + P.anoAlvo + ', NSE, DRec e RT preenchidos automaticamente.' + (P.preset ? ' Valores oficiais exatos da portaria aplicados.' : '') : (BASE ? 'Município não encontrado na base: escolha na lista ou preencha os valores à mão.' : 'Carregando a base nacional…')) + '</p>';
+  g += fld('p-anoAlvo', 'Ano-alvo do Fundeb', P.anoAlvo, 'ano');
+  g += chk('p-recebeVAAF', 'Estado recebe complementação VAAF', P.recebeVAAF);
+  g += fld('p-vaafMin', 'VAAF mínimo ' + P.anoAlvo + ' (R$)', P.vaafMin, 2, 'Estimativa da base nacional para o ano-alvo');
+  g += '<div id="wrapVaafEst"' + (P.recebeVAAF ? ' hidden' : '') + '>' + fld('p-vaafEstadual', 'VAAF do fundo estadual (R$)', P.vaafEstadual, 2) + '</div>';
+  g += fld('p-vaatMin', 'VAAT mínimo ' + P.anoAlvo + ' (R$)', P.vaatMin, 2, 'Estimativa da base nacional para o ano-alvo');
+  g += chk('p-vaatElegivel', 'Rede elegível à complementação VAAT', P.vaatElegivel);
+  g += fld('p-nse', 'Fator NSE', P.nse, 6);
+  g += fld('p-drec', 'Fator DRec', P.drec, 6);
+  g += fld('p-fatorCampo', 'Multiplicador do campo', P.fatorCampo, 3);
+  g += fld('p-limiar', 'Integral: horas semanais ≥', P.limiar, 2, '7 h diárias × 5 dias, somando escolarização + atividade complementar + AEE');
+  g += fld('p-rtAlvo', 'RT do ano-base (receitas 2025)', P.rtAlvo, 2, 'Em branco: usa a RT do cálculo oficial anterior');
+  g += fld('p-vaarAlvo', 'Compl. VAAR do ano-alvo', P.vaarAlvo, 2, 'Em branco: mantém o valor oficial do ano anterior');
+  document.getElementById('pGeral').innerHTML = g;
+
+  var o = '<p class="hint">Valores da portaria do ano anterior. MP e RT em branco são derivados: MP<sub>VAAF</sub> = Fundo ÷ VAAF mín.; MP<sub>VAAT</sub> = compl. VAAT ÷ (VAAT mín. − VAAT antes); RT = VAAT antes × MP<sub>VAAT</sub>.</p>';
+  o += fld('p-vaafMinAnt', 'VAAF mínimo ' + P.anoAnterior + ' (R$)', P.vaafMinAnt, 2, NAC.fonte);
+  o += fld('p-vaatMinAnt', 'VAAT mínimo ' + P.anoAnterior + ' (R$)', P.vaatMinAnt, 2, NAC.fonte);
+  o += fld('of-contrib', 'Contribuição / retorno do fundo', P.of.contrib);
+  o += fld('of-complVAAF', 'Complementação VAAF', P.of.complVAAF);
+  o += fld('of-complVAAT', 'Complementação VAAT', P.of.complVAAT);
+  o += fld('of-vaar', 'Complementação VAAR', P.of.vaar);
+  o += fld('of-vaatAntes', 'VAAT antes da complementação', P.of.vaatAntes);
+  o += fld('of-mpf', 'MP VAAF (opcional)', P.of.mpf, 1);
+  o += fld('of-mpt', 'MP VAAT (opcional)', P.of.mpt, 1);
+  o += fld('of-rt', 'Receita vinculada RT (opcional)', P.of.rt);
+  o += '<div class="sub">Matrículas por grupo (opcional)</div>';
+  E.BIG.forEach(function (b) { if (b.key !== 'outros') o += fld('ofm-' + b.key, b.label, P.ofMat[b.key], 0); });
+  document.getElementById('pOf').innerHTML = o;
+
+  var d = '<p class="hint">Valores do Fundeb em Números (matrículas preliminares do Censo/DOU), preenchidos pelo código IBGE. Pode editar. Com só as matrículas por grupo, o repasse é estimado com os pesos médios das listas.</p>';
+  d += fld('dou-fundo', 'Fundo (contrib. + compl. VAAF)', P.dou.fundo);
+  d += fld('dou-complVAAF', 'Complementação VAAF', P.dou.complVAAF);
+  d += fld('dou-complVAAT', 'Complementação VAAT', P.dou.complVAAT);
+  d += fld('dou-vaar', 'Complementação VAAR', P.dou.vaar);
+  d += fld('dou-mpf', 'MP VAAF', P.dou.mpf, 1);
+  d += fld('dou-mpt', 'MP VAAT', P.dou.mpt, 1);
+  d += fld('dou-rt', 'Receita vinculada RT', P.dou.rt);
+  d += fld('dou-vaatAntes', 'VAAT antes da complementação', P.dou.vaatAntes);
+  d += '<div class="sub">Matrículas por grupo</div>';
+  E.BIG.forEach(function (b) { if (b.key !== 'outros') d += fld('doum-' + b.key, b.label, P.douMat[b.key], 0); });
+  document.getElementById('pDou').innerHTML = d;
+
+  var f = '<p class="hint">Padrão: Res. CIF nº 5/2024 (tabela FNDE 2026). O multiplicador do campo vale para todos os segmentos, inclusive Ed. Especial; só o AEE não recebe.</p><table class="ftab"><thead><tr><th>Segmento</th><th>VAAF</th><th>VAAT</th></tr></thead><tbody>';
+  E.GROUPS.forEach(function (g) {
+    var v = P.fatores[g.key] || [1, 1];
+    f += '<tr><td>' + esc(g.label) + '</td><td><input type="text" inputmode="decimal" id="f-' + g.key + '-0" value="' + fmtIn(v[0], 3) + '" aria-label="Fator VAAF ' + esc(g.label) + '"></td><td><input type="text" inputmode="decimal" id="f-' + g.key + '-1" value="' + fmtIn(v[1], 3) + '" aria-label="Fator VAAT ' + esc(g.label) + '"></td></tr>';
+  });
+  f += '</tbody></table>';
+  document.getElementById('pFat').innerHTML = f;
+
+  var LDO = [['', 'Não está em área diferenciada'], ['assentamento', 'Área de assentamento'], ['indigena', 'Terra indígena'], ['quilombola', 'Área remanescente de quilombo'], ['tradicionais', 'Povos e comunidades tradicionais']];
+  var lo = '<p class="hint">As listas do Educacenso não trazem a localização diferenciada da escola (cadastro da escola no Censo). Marque aqui as escolas que estão em área diferenciada: terra indígena ou quilombo recebem multiplicador 1,40; escola urbana em assentamento ou em área de povos e comunidades tradicionais vira campo (' + fN2.format(ok(P.fatorCampo) ? P.fatorCampo : 1.15) + '). Ao lado de cada escola, os alunos que moram em área diferenciada (campo do cadastro do aluno).</p>';
+  lo += chk('p-ldAluno', 'Aplicar a residência do aluno (quilombola e indígena ×1,40; assentamento e comunidades tradicionais = campo)', P.ldAluno !== false);
+  if (isSample || !R || !R.schools) lo += '<p class="hint">Anexe o zip para marcar as escolas.</p>';
+  else R.schools.forEach(function (sc) {
+    var v = (P.locDif || {})[sc.codigo] || '';
+    var rl = (E.LD_CATS || []).filter(function (k) { return sc.resLDn && sc.resLDn[k]; }).map(function (k) { return LDNOME[k].toLowerCase() + ' ' + sc.resLDn[k]; }).join(', ');
+    lo += '<div class="field ldf"><label for="ld-' + sc.codigo + '">' + esc(sc.nome) + ' <span class="ldm">' + esc(sc.localizacao) + (rl ? ' · residentes: ' + esc(rl) : '') + '</span></label><select id="ld-' + sc.codigo + '">' + LDO.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>';
+  });
+  document.getElementById('pLoc').innerHTML = lo;
+}
+var LDNOME = { assentamento: 'Assentamento', tradicionais: 'Povos e comunidades tradicionais', quilombola: 'Quilombo', indigena: 'Terra indígena' };
+function readForm(e) {
+  var t = e.target; if (!t || !t.id || t.id === 'p-ente') return;
+  touched = true;
+  var id = t.id, v = t.type === 'checkbox' ? t.checked : parseBR(t.value);
+  var m;
+  if ((m = id.match(/^p-(.+)$/))) {
+    P[m[1]] = v;
+    if (m[1] === 'anoAlvo' && ok(v)) P.anoAnterior = v - 1;
+    if (m[1] === 'recebeVAAF') document.getElementById('wrapVaafEst').hidden = !!v;
+  } else if ((m = id.match(/^of-(.+)$/))) P.of[m[1]] = v;
+  else if ((m = id.match(/^dou-(.+)$/))) P.dou[m[1]] = v;
+  else if ((m = id.match(/^ofm-(.+)$/))) P.ofMat[m[1]] = v;
+  else if ((m = id.match(/^doum-(.+)$/))) P.douMat[m[1]] = v;
+  else if ((m = id.match(/^f-(.+)-(\d)$/))) { P.fatores[m[1]] = P.fatores[m[1]] || [1, 1]; P.fatores[m[1]][+m[2]] = ok(v) ? v : 1; }
+  saveParams(); schedule();
+}
+var timer = null, touched = false;
+function schedule() { clearTimeout(timer); timer = setTimeout(render, 180); }
+
+// ---------- cálculo ----------
+function sumMat(obj) { var s = 0, any = false; BIGK.forEach(function (k) { if (ok(obj[k])) { s += obj[k]; any = true; } }); return any ? s : null; }
+function hasMat(obj) { return BIGK.some(function (k) { return ok(obj[k]); }); }
+function compute() {
+  var Pc = { fatores: P.fatores, fatorCampo: ok(P.fatorCampo) ? P.fatorCampo : 1, nse: ok(P.nse) ? P.nse : 1, drec: ok(P.drec) ? P.drec : 1 };
+  var W = E.weighted(R.counts, Pc);
+  var Wsem = E.weighted(R.countsSemSoma || R.counts, Pc);
+  var vaafRef = P.recebeVAAF ? P.vaafMin : P.vaafEstadual;
+  // oficial anterior
+  var o = P.of, of = null;
+  if (ok(o.contrib) || ok(o.complVAAF) || ok(o.complVAAT)) {
+    var fundo = (o.contrib || 0) + (o.complVAAF || 0);
+    var vaafAnt = P.recebeVAAF ? P.vaafMinAnt : null;
+    var mpf = ok(o.mpf) ? o.mpf : (ok(vaafAnt) && vaafAnt > 0 ? fundo / vaafAnt : null);
+    var mpt = ok(o.mpt) ? o.mpt : (ok(o.complVAAT) && o.complVAAT > 0 && ok(o.vaatAntes) && P.vaatMinAnt > o.vaatAntes ? o.complVAAT / (P.vaatMinAnt - o.vaatAntes) : null);
+    var rt = ok(o.rt) ? o.rt : (ok(o.vaatAntes) && ok(mpt) ? o.vaatAntes * mpt : null);
+    of = { fundo: fundo, contrib: o.contrib, complVAAF: o.complVAAF, complVAAT: o.complVAAT, vaar: o.vaar || 0, total: fundo + (o.complVAAT || 0) + (o.vaar || 0), mpf: mpf, mpt: mpt, rt: rt, vaatAntes: ok(o.vaatAntes) ? o.vaatAntes : (ok(rt) && ok(mpt) ? rt / mpt : null), n: sumMat(P.ofMat), vaafMin: P.vaafMinAnt, vaatMin: P.vaatMinAnt, derivedMP: !ok(o.mpf), derivedRT: !ok(o.rt) };
+  }
+  var share = ok(P.shareManual) ? P.shareManual : (of && ok(of.complVAAF) && of.fundo > 0 ? of.complVAAF / of.fundo : (ok(P.vaafEstadual) && P.vaafMin > 0 ? Math.max(0, 1 - P.vaafEstadual / P.vaafMin) : 0));
+  var rtBase = ok(P.rtAlvo) ? P.rtAlvo : (of && ok(of.rt) ? of.rt : null);
+  var vaar = ok(P.vaarAlvo) ? P.vaarAlvo : (P.dou && ok(P.dou.vaar) ? P.dou.vaar : (of ? of.vaar : 0));
+  var FP = { recebeVAAF: P.recebeVAAF, vaafMin: P.vaafMin, vaafEstadual: P.vaafEstadual, vaatMin: P.vaatMin, shareComplVAAF: share, vaatElegivel: P.vaatElegivel, vaar: vaar };
+  var rec = E.finance(W.mpf, W.mpt, FP, ok(rtBase) ? rtBase : NaN);
+  rec.n = W.n;
+  if (!ok(rtBase)) { rec.complVAAT = null; rec.vaatAntes = null; rec.total = rec.fundo + vaar; }
+  var recSem = E.finance(Wsem.mpf, Wsem.mpt, FP, ok(rtBase) ? rtBase : NaN);
+  // pesos médios por grande grupo (das listas)
+  var wts = {};
+  BIGK.forEach(function (k) { var b = W.byBig[k]; wts[k] = b && b.n > 0 ? { f: b.mpf / b.n, t: b.mpt / b.n } : { f: null, t: null }; });
+  // DOU
+  var d = P.dou, dou = null;
+  var douHasFin = ok(d.fundo) || ok(d.complVAAT) || ok(d.mpf);
+  if (douHasFin || hasMat(P.douMat)) {
+    var estimated = false, dmpf = d.mpf, dmpt = d.mpt;
+    if (!ok(dmpf) || !ok(dmpt)) {
+      if (hasMat(P.douMat)) {
+        var ef = 0, et = 0;
+        BIGK.forEach(function (k) { var n = P.douMat[k]; if (ok(n) && ok(wts[k].f)) { ef += n * wts[k].f; et += n * wts[k].t; } });
+        if (!ok(dmpf)) { dmpf = ef; estimated = true; }
+        if (!ok(dmpt)) { dmpt = et; estimated = true; }
+      }
+    }
+    var drt = ok(d.rt) ? d.rt : (ok(d.vaatAntes) && ok(dmpt) ? d.vaatAntes * dmpt : rtBase);
+    var calc = E.finance(dmpf || 0, dmpt || 0, FP, ok(drt) ? drt : NaN);
+    dou = {
+      fundo: ok(d.fundo) ? d.fundo : calc.fundo,
+      complVAAF: ok(d.complVAAF) ? d.complVAAF : (ok(d.fundo) ? d.fundo * share : calc.complVAAF),
+      complVAAT: ok(d.complVAAT) ? d.complVAAT : (ok(drt) ? calc.complVAAT : null),
+      vaar: ok(d.vaar) ? d.vaar : vaar,
+      mpf: dmpf, mpt: dmpt, rt: drt,
+      vaatAntes: ok(d.vaatAntes) ? d.vaatAntes : (ok(drt) && ok(dmpt) && dmpt > 0 ? drt / dmpt : null),
+      n: sumMat(P.douMat), estimated: estimated || !ok(d.fundo), vaafMin: P.vaafMin, vaatMin: P.vaatMin
+    };
+    dou.contrib = ok(dou.fundo) && ok(dou.complVAAF) ? dou.fundo - dou.complVAAF : null;
+    dou.total = (dou.fundo || 0) + (dou.complVAAT || 0) + (dou.vaar || 0);
+  }
+  return { W: W, Wsem: Wsem, of: of, dou: dou, rec: rec, recSem: recSem, share: share, rtBase: rtBase, vaar: vaar, vaafRef: vaafRef, wts: wts, FP: FP };
+}
+
+// ---------- relatório ----------
+function table(head, rows, opts) {
+  opts = opts || {};
+  var L = opts.left || [];
+  var h = '<div class="tw"><table class="t"' + (L.length ? ' data-left="' + L.join(',') + '"' : '') + (opts.caption ? ' data-caption="' + opts.caption + '"' : '') + '><thead><tr>' + head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+  rows.forEach(function (r) { var cls = r.cls ? ' class="' + r.cls + '"' : ''; var cells = r.cells || r; h += '<tr' + cls + '>' + cells.map(function (c, i) { return '<td' + (L.indexOf(i) >= 0 ? ' class="l"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; });
+  return h + '</tbody></table></div>';
+}
+function bigLabel(k) { return (E.BIG.filter(function (b) { return b.key === k; })[0] || { label: k }).label; }
+function groupLabel(k) { return (E.GROUPS.filter(function (b) { return b.key === k; })[0] || { label: k }).label; }
+
+function bridge(C) {
+  // base: DOU (matrículas) ou oficial (matrículas)
+  var base = null, baseName = '', baseFin = null;
+  if (C.dou && hasMat(P.douMat)) { base = P.douMat; baseName = 'Fundeb em Números'; baseFin = C.dou; }
+  else if (C.of && hasMat(P.ofMat)) { base = P.ofMat; baseName = 'Oficial ' + P.anoAnterior; baseFin = C.of; }
+  var rows = [];
+  var vaatOn = ok(C.rec.complVAAT) && C.rec.complVAAT > 0;
+  BIGK.forEach(function (k) {
+    var nL = C.W.byBig[k] ? C.W.byBig[k].n : 0;
+    var nB = base && ok(base[k]) ? base[k] : null;
+    var dn = nB != null ? nL - nB : null;
+    var w = C.wts[k];
+    var dF = dn != null && ok(w.f) ? dn * w.f * C.vaafRef : null;
+    var dT = dn != null && ok(w.t) && vaatOn ? dn * w.t * P.vaatMin : (dn != null ? 0 : null);
+    rows.push({ k: k, nL: nL, nB: nB, dn: dn, dMPf: dn != null && ok(w.f) ? dn * w.f : null, dMPt: dn != null && ok(w.t) ? dn * w.t : null, dF: dF, dT: dT, tot: ok(dF) ? dF + (dT || 0) : null });
+  });
+  return { base: base, baseName: baseName, baseFin: baseFin, rows: rows, vaatOn: vaatOn };
+}
+
+// ---------- gráficos (SVG estático, cores fixas: vão também para o .html e o .docx) ----------
+var CH = { roxo: '#632D91', ouro: '#E2BE00', cinza: '#A49DAE', lilas: '#A97FD0', verde: '#2E7D4F', verm: '#B5452B', ink: '#142428', muted: '#5B6B70', grid: '#E3E6E8', font: 'Arial, Helvetica, sans-serif' };
+function niceStep(max, n) { var raw = max / (n || 4), p = Math.pow(10, Math.floor(Math.log10(raw || 1))), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+function svgText(x, y, t, o) { o = o || {}; return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-family="' + CH.font + '" font-size="' + (o.size || 12) + '"' + (o.bold ? ' font-weight="700"' : '') + ' fill="' + (o.fill || CH.ink) + '"' + (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + '>' + esc(t) + '</text>'; }
+function svgLegend(items, y, W) {
+  var x = 8, h = '';
+  items.forEach(function (it) { h += '<rect x="' + x + '" y="' + (y - 9) + '" width="10" height="10" fill="' + it[1] + '"/>' + svgText(x + 15, y, it[0], { size: 12 }); x += 26 + it[0].length * 6.4; });
+  return h;
+}
+function svgWrap(W, H, body, label) { return '<figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(label) + '"><rect width="' + W + '" height="' + H + '" fill="#FFFFFF"/>' + body + '</svg></figure>'; }
+function chartStack(cols) { // cols: [{label, parts:[v1,v2,v3]}]
+  var W = 680, H = 340, L = 64, Rm = 16, T = 54, B = 34, ph = H - T - B, pw = W - L - Rm;
+  var max = Math.max.apply(null, cols.map(function (c) { return c.parts.reduce(function (a, b) { return a + (b || 0); }, 0); }));
+  var st = niceStep(max * 1.08, 4), top = Math.ceil(max * 1.08 / st) * st;
+  var y = function (v) { return T + ph - v / top * ph; };
+  var h = svgLegend([['Fundo (inclui complementação VAAF)', CH.roxo], ['Complementação VAAT', CH.ouro], ['Complementação VAAR', CH.cinza]], 20, W);
+  for (var v = 0; v <= top + 1; v += st) { h += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="' + CH.grid + '"/>' + svgText(L - 8, y(v) + 4, fN0.format(v / 1e6) + ' mi', { size: 11, anchor: 'end', fill: CH.muted }); }
+  var bw = pw / cols.length * 0.56;
+  cols.forEach(function (c, i) {
+    var cx = L + pw / cols.length * (i + 0.5), acc = 0, colors = [CH.roxo, CH.ouro, CH.cinza];
+    c.parts.forEach(function (p, j) { if (!(p > 0)) return; h += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y(acc + p).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (y(acc) - y(acc + p)).toFixed(1) + '" fill="' + colors[j] + '"/>'; acc += p; });
+    h += svgText(cx, y(acc) - 7, mi(acc), { size: 13, bold: true, anchor: 'middle' }) + svgText(cx, H - 12, c.label, { size: 13, anchor: 'middle' });
+  });
+  return svgWrap(W, H, h, 'Repasse por componente');
+}
+function chartGroups(groups, series) { // groups: labels; series: [{name, color, vals}]
+  var W = 680, H = 300, L = 48, Rm = 8, T = 36, B = 30, ph = H - T - B, pw = W - L - Rm;
+  var max = 0; series.forEach(function (s) { s.vals.forEach(function (v) { if (v > max) max = v; }); });
+  var st = niceStep(max * 1.05, 5), top = Math.ceil(max * 1.05 / st) * st || 1;
+  var y = function (v) { return T + ph - v / top * ph; };
+  var h = svgLegend(series.map(function (s) { return [s.name, s.color]; }), 16, W);
+  for (var v = 0; v <= top + 0.1; v += st) h += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="' + CH.grid + '"/>' + svgText(L - 6, y(v) + 4, fN0.format(v), { size: 10.5, anchor: 'end', fill: CH.muted });
+  var gw = pw / groups.length, bw = gw * 0.78 / series.length;
+  groups.forEach(function (g, i) {
+    var x0 = L + gw * i + gw * 0.11;
+    series.forEach(function (s, j) { var v = s.vals[i] || 0; h += '<rect x="' + (x0 + bw * j).toFixed(1) + '" y="' + y(v).toFixed(1) + '" width="' + (bw - 1).toFixed(1) + '" height="' + (y(0) - y(v)).toFixed(1) + '" fill="' + s.color + '"/>'; });
+    h += svgText(L + gw * (i + 0.5), H - 10, g, { size: groups.length > 8 ? 9.5 : 10.5, anchor: 'middle' });
+  });
+  return svgWrap(W, H, h, 'Matrículas por grupo nas três fontes');
+}
+function chartBridge(start, steps, end) { // start/end: {label, v}; steps: [{label, d}]
+  var W = 680, rowH = 25, L = 150, Rm = 110, T = 10, n = steps.length + 2, H = T + n * rowH + 10, pw = W - L - Rm;
+  var run = start.v, lo = Math.min(0, start.v, end.v), hi = Math.max(start.v, end.v);
+  steps.forEach(function (s) { run += s.d; lo = Math.min(lo, run); hi = Math.max(hi, run); });
+  var x = function (v) { return L + (v - lo) / (hi - lo || 1) * pw; };
+  var h = '', i = 0;
+  function bar(label, a, b, color, txt) {
+    var yy = T + i * rowH, x1 = Math.min(x(a), x(b)), x2 = Math.max(x(a), x(b));
+    h += svgText(L - 8, yy + 16, label, { size: 11.5, anchor: 'end' });
+    h += '<rect x="' + x1.toFixed(1) + '" y="' + (yy + 5) + '" width="' + Math.max(1.5, x2 - x1).toFixed(1) + '" height="' + (rowH - 9) + '" fill="' + color + '"/>';
+    h += svgText(x2 + 6, yy + 16, txt, { size: 11.5 });
+    i++;
+  }
+  bar(start.label, 0, start.v, CH.roxo, mi(start.v));
+  run = start.v;
+  steps.forEach(function (s) { bar(s.label, run, run + s.d, s.d >= 0 ? CH.verde : CH.verm, dmi(s.d)); run += s.d; });
+  bar(end.label, 0, end.v, CH.roxo, mi(end.v));
+  return svgWrap(W, H, h, 'Ponte entre a previsão e o recálculo');
+}
+function mi(v) { return ok(v) ? 'R$ ' + fN1.format(v / 1e6) + ' mi' : '—'; }
+function dmi(v) { return ok(v) ? (v > 0.05e6 ? '+' : v < -0.05e6 ? '−' : '') + 'R$ ' + fN1.format(Math.abs(v) / 1e6) + ' mi' : '—'; }
+function mBRL(v) { return ok(v) ? (v < -0.5 ? '−' : '') + fBRL.format(Math.abs(v)) : '<span class="na">—</span>'; }
+function sBRL(v) { return ok(v) ? (v < -0.5 ? '−' : v > 0.5 ? '+' : '') + fBRL.format(Math.abs(v)) : '<span class="na">—</span>'; }
+function sBRL2(v) { return ok(v) ? (v < -0.005 ? '−' : v > 0.005 ? '+' : '') + fBRL2.format(Math.abs(v)) : '<span class="na">—</span>'; }
+function sN(v) { return ok(v) ? (v > 0.5 ? '+' : '') + fN0.format(Math.round(v)) : '<span class="na">—</span>'; }
+function sN1(v) { return ok(v) ? (v > 0.05 ? '+' : '') + fN1.format(v) : '<span class="na">—</span>'; }
+function verbo(v, sobe, cai) { return v > 0.5 ? sobe : (v < -0.5 ? cai : 'fica igual'); }
+function f4(v) { return ok(v) ? new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 }).format(v) : '—'; }
+var GART = { creche: 'a creche', pre: 'a pré-escola', ai: 'os anos iniciais', af: 'os anos finais', ef_int: 'o EF integral', eja: 'a EJA', ee: 'a educação especial', aee: 'o AEE', outros: 'o ensino médio' };
+var UFN = { AC: 'o Acre', AL: 'Alagoas', AM: 'o Amazonas', AP: 'o Amapá', BA: 'a Bahia', CE: 'o Ceará', DF: 'o Distrito Federal', ES: 'o Espírito Santo', GO: 'Goiás', MA: 'o Maranhão', MG: 'Minas Gerais', MS: 'Mato Grosso do Sul', MT: 'Mato Grosso', PA: 'o Pará', PB: 'a Paraíba', PE: 'Pernambuco', PI: 'o Piauí', PR: 'o Paraná', RJ: 'o Rio de Janeiro', RN: 'o Rio Grande do Norte', RO: 'Rondônia', RR: 'Roraima', RS: 'o Rio Grande do Sul', SC: 'Santa Catarina', SE: 'Sergipe', SP: 'São Paulo', TO: 'o Tocantins' };
+var GLAB = { creche: 'Creche', pre: 'Pré-escola', ai: 'Anos iniciais', af: 'Anos finais', ef_int: 'EF integral', eja: 'EJA', ee: 'Educação especial', aee: 'AEE', outros: 'Ensino médio / outros' };
+
+function render() {
+  if (!R) return;
+  var C = compute();
+  var rep = document.getElementById('report');
+  var rec = C.rec, of = C.of, dou = C.dou, fl = R.flags, tf = R.turmaFlags;
+  var mun = R.municipio + ' (' + R.uf + ')';
+  var dep = R.schools && R.schools[0] ? E.norm(R.schools[0].dependencia) : 'municipal';
+  var estadual = /estadual/.test(dep), rede = estadual ? 'rede estadual' : 'rede municipal';
+  var BR = bridge(C);
+  var A = P.anoAlvo, A0 = P.anoAnterior, CS = R.censo;
+  var portA0 = A0 === 2026 ? portC() : 'Portaria ' + A0, portA0c = A0 === 2026 ? portC().replace(/\/\d{4}$/, '') : 'Portaria ' + A0;
+  var matA0 = A0 === 2026 ? portC() : 'Portaria ' + A0;
+  var hoje = new Date().toLocaleDateString('pt-BR');
+  var lab0 = A0 + ' · ' + portA0c, labD = A + ' · Fundeb em Números', labR = A + ' · recalculado';
+  var h = '';
+
+  // ---- cabeçalho
+  h += '<header class="rhead"><div class="rtop"><div><span class="kicker">Relatório técnico · Fundeb ' + A + ' · ' + (estadual ? 'Rede estadual' : 'Rede municipal') + '</span>';
+  h += '<h2>' + esc(mun) + ': conferência da previsão do Fundeb ' + A + '</h2>';
+  h += '<p class="rsub">Comparação com a previsão do "Fundeb ' + A + ' em Números" e com a ' + portL() + ' · Elaborado em ' + hoje + '</p></div>';
+  h += '<img class="doc-logo" src="' + document.getElementById('logo').src + '" alt="Tech Play Edu."></div></header>';
+
+  // ---- 1. Resumo
+  var big = function (k) { return C.W.byBig[k] ? C.W.byBig[k].n : 0; };
+  var diffs = BR.rows.filter(function (r) { return ok(r.tot); }).sort(function (a, b) { return Math.abs(b.tot) - Math.abs(a.tot); });
+  h += '<section id="s1"><h3><span class="n">1</span>Resumo</h3>';
+  var p1 = '', p2 = '';
+  if (dou) p1 = 'O "Fundeb ' + A + ' em Números" prevê para a ' + rede + ' de ' + esc(R.municipio) + ' um repasse de <strong>' + mBRL(dou.total) + '</strong> em ' + A + (of ? ', ' + pct(rel(dou.total, of.total)) + ' sobre os ' + mBRL(of.total) + ' oficiais de ' + A0 + ' (' + portL() + ')' : '') + '. Essa previsão usa as matrículas do painel DOU do Censo Escolar ' + CS + ' (resultado preliminar).';
+  else if (of) p1 = 'O repasse oficial de ' + A0 + ' para a ' + rede + ' de ' + esc(R.municipio) + ' foi de <strong>' + mBRL(of.total) + '</strong> (' + portL() + '). Não há previsão do "Fundeb ' + A + ' em Números" carregada para comparar.';
+  p2 = 'Refizemos toda a conta com as listas de turmas, alunos e profissionais do Educacenso ' + CS + ' das ' + R.schools.length + ' escolas ' + (estadual ? 'estaduais' : 'municipais') + '. Com essas matrículas, o repasse estimado para ' + A + ' é de <strong>' + mBRL(rec.total) + '</strong>';
+  if (dou) { var dd = rec.total - dou.total; p2 += ': <strong>' + mBRL(Math.abs(dd)) + (dd < 0 ? ' a menos' : ' a mais') + '</strong> que o Fundeb em Números (' + pct(rel(rec.total, dou.total)) + ')'; }
+  if (of) { var d0 = rel(rec.total, of.total); p2 += (dou ? ((rec.total - dou.total < 0) === (d0 < 0) ? ' e ' : ', mas ainda ') : ', ') + pct(d0) + (d0 >= 0 ? ' acima' : ' abaixo') + ' de ' + A0; }
+  p2 += '.';
+  if (p1) h += '<p>' + p1 + '</p>';
+  h += '<p>' + p2 + '</p>';
+  var kp = function (l, v, d, cls) { return '<div class="kpi' + (cls ? ' ' + cls : '') + '"><span class="l">' + l + '</span><span class="v">' + v + '</span><span class="d">' + d + '</span></div>'; };
+  h += '<div class="kpis">' + kp(A0 + ' · oficial', of ? mi(of.total) : '—', portA0) + kp(A + ' · Fundeb em Números', dou ? mi(dou.total) : '—', 'Censo ' + CS + ' preliminar') + kp(A + ' · recalculado', mi(rec.total), 'listas das escolas', 'main');
+  if (dou) h += kp('Diferença', dmi(rec.total - dou.total), 'recalculado − Fundeb em Números', rec.total - dou.total < 0 ? 'neg' : 'pos');
+  if (of) h += kp('Diferença sobre ' + A0, dmi(rec.total - of.total), 'recalculado − oficial ' + A0 + ' (' + pct(rel(rec.total, of.total)) + ')', rec.total - of.total < 0 ? 'neg' : 'pos');
+  h += '</div>';
+  if (diffs.length && BR.base) {
+    var t0 = diffs[0], t1 = diffs[1];
+    var frase = '<strong>Principal achado:</strong> ' + GART[t0.k] + '. O painel preliminar usado pelo Fundeb em Números tem ' + n0(t0.nB) + ' matrículas de ' + GLAB[t0.k] + ' na ' + rede + '; as listas das escolas têm ' + n0(t0.nL) + ' (' + sN(t0.dn) + '). Só essa diferença ' + (t0.tot < 0 ? 'reduz' : 'aumenta') + ' o repasse previsto em ' + mBRL(Math.abs(t0.tot)) + '.';
+    if (!t1 || Math.abs(t1.tot) < Math.abs(t0.tot) * 0.25) frase += ' Os demais grupos batem com o painel ou diferem pouco.';
+    else frase += ' Em seguida ' + (/^os /.test(GART[t1.k]) ? 'vêm ' : 'vem ') + GART[t1.k] + ' (' + sN(t1.dn) + ' matrículas, ' + sBRL(t1.tot) + ').';
+    h += '<div class="finding">' + frase + '</div>';
+  }
+  h += '</section>';
+
+  // ---- 2. Repasse por componente
+  h += '<section id="s2"><h3><span class="n">2</span>Repasse por componente</h3>';
+  var cols = [];
+  if (of) cols.push({ label: A0 + ' oficial', parts: [of.fundo, of.complVAAT || 0, of.vaar || 0] });
+  if (dou) cols.push({ label: A + ' Fundeb em Números', parts: [dou.fundo, dou.complVAAT || 0, dou.vaar || 0] });
+  cols.push({ label: A + ' recalculado', parts: [rec.fundo, rec.complVAAT || 0, rec.vaar || 0] });
+  h += chartStack(cols);
+  var comp = [
+    ['Fundo (contribuição + compl. VAAF)', 'fundo', mBRL, sBRL], ['dos quais complementação VAAF', 'complVAAF', mBRL, sBRL], ['Complementação VAAT', 'complVAAT', mBRL, sBRL], ['Complementação VAAR', 'vaar', mBRL, sBRL],
+    ['Total do repasse', 'total', mBRL, sBRL], ['Matrículas (inclui AEE)', 'n', n0, sN], ['Matrículas ponderadas VAAF', 'mpf', n1, sN1], ['Matrículas ponderadas VAAT', 'mpt', n1, sN1],
+    ['Receita vinculada (RT)', 'rt', mBRL, sBRL], ['VAAT antes da complementação', 'vaatAntes', brl2, sBRL2], ['VAAF mínimo', 'vaafMin', brl2, null], ['VAAT mínimo', 'vaatMin', brl2, null]
+  ];
+  var recX = Object.assign({}, rec, { rt: C.rtBase, vaafMin: P.vaafMin, vaatMin: P.vaatMin });
+  h += table(['Item', A0 + ' · ' + portA0c, A + ' · Fundeb em Números', A + ' · recalculado', 'Recalculado − Fundeb em Números', 'Recalculado − ' + A0], comp.map(function (x) {
+    var a = of ? of[x[1]] : null, b = dou ? dou[x[1]] : null, c = recX[x[1]];
+    return { cls: x[1] === 'total' ? 'tot' : (x[1] === 'complVAAF' ? 'subi' : ''), cells: [x[0], x[2](a), x[2](b), x[2](c), x[3] && ok(b) && ok(c) ? x[3](c - b) : '<span class="na">—</span>', x[3] && ok(a) && ok(c) ? x[3](c - a) : '<span class="na">—</span>'] };
+  }));
+  if (dou) {
+    var dF = rec.fundo - dou.fundo, dT = (rec.complVAAT || 0) - (dou.complVAAT || 0);
+    var t2 = 'O <strong>Fundo</strong> ' + verbo(dF, 'sobe', 'cai') + ' ' + mBRL(Math.abs(dF)) + ' porque as matrículas ponderadas VAAF ' + verbo(rec.mpf - dou.mpf, 'sobem', 'caem') + ' de ' + n1(dou.mpf) + ' para ' + n1(rec.mpf) + '. ';
+    var ufn = UFN[R.uf] || 'o estado'; t2 += P.recebeVAAF ? 'Como ' + ufn + ' recebe complementação VAAF, cada matrícula ponderada da rede vale o VAAF mínimo nacional (cerca de ' + brl2(P.vaafMin) + '). ' : 'Como o estado não recebe complementação VAAF, cada matrícula ponderada vale o VAAF do fundo estadual (cerca de ' + brl2(C.vaafRef) + '). ';
+    if (ok(rec.complVAAT) && ok(dou.complVAAT)) {
+      if (Math.abs(dT) < 0.5) t2 += 'A <strong>complementação VAAT</strong> fica igual. ';
+      else t2 += 'A <strong>complementação VAAT</strong> ' + verbo(dT, 'sobe', 'cai') + ' ' + mBRL(Math.abs(dT)) + ': com ' + (rec.mpt < dou.mpt ? 'menos' : 'mais') + ' matrículas ponderadas VAAT, a mesma receita vinculada dá um VAAT por aluno ' + (rec.vaatAntes > dou.vaatAntes ? 'maior' : 'menor') + ' (' + brl2(rec.vaatAntes) + ' contra ' + brl2(dou.vaatAntes) + '), e a União completa ' + (dT < 0 ? 'menos' : 'mais') + ' até o VAAT mínimo. ';
+    }
+    t2 += 'A <strong>complementação VAAR</strong> ' + (ok(P.vaarAlvo) ? 'usa o valor informado para ' + A + '.' : 'é a mesma do Fundeb em Números: o valor de ' + A0 + ' da Portaria nº 11/2026, a vigente para as receitas.');
+    h += '<p>' + t2 + '</p>';
+  }
+  if (of) {
+    var eF = rec.fundo - of.fundo, eT = (rec.complVAAT || 0) - (of.complVAAT || 0), eR = (rec.vaar || 0) - (of.vaar || 0), eTot = rec.total - of.total;
+    var t2b = '<strong>Recalculado contra o oficial de ' + A0 + ':</strong> o repasse ' + verbo(eTot, 'sobe', 'cai') + ' ' + mBRL(Math.abs(eTot)) + ' (' + pct(rel(rec.total, of.total)) + '). ';
+    if (ok(of.mpf)) t2b += 'O Fundo ' + verbo(eF, 'sobe', 'cai') + (Math.abs(eF) >= 0.5 ? ' ' + mBRL(Math.abs(eF)) : '') + ': as matrículas ponderadas VAAF ' + verbo(rec.mpf - of.mpf, 'sobem', 'caem') + ' de ' + n1(of.mpf) + ' (Censo ' + (A0 - 1) + ') para ' + n1(rec.mpf) + ' (listas do Censo ' + CS + ')' + ', e o valor por matrícula ponderada passa a ser o de ' + A + '. ';
+    if (ok(of.complVAAT) || ok(rec.complVAAT)) t2b += 'A complementação VAAT ' + verbo(eT, 'sobe', 'cai') + (Math.abs(eT) >= 0.5 ? ' ' + mBRL(Math.abs(eT)) : '') + '. ';
+    t2b += 'A complementação VAAR ' + verbo(eR, 'sobe', 'cai') + (Math.abs(eR) >= 0.5 ? ' ' + mBRL(Math.abs(eR)) : '') + '.';
+    h += '<p>' + t2b + '</p>';
+  }
+  h += '</section>';
+
+  // ---- 3. Matrículas: três fontes
+  h += '<section id="s3"><h3><span class="n">3</span>Matrículas: três fontes</h3>';
+  var gk = BIGK.filter(function (k) { return k !== 'outros' || P.ofMat.outros || P.douMat.outros || big('outros'); });
+  var sOf = { name: (A0 - 1) + ' · ' + matA0, color: CH.cinza, vals: gk.map(function (k) { return P.ofMat[k] || 0; }) };
+  var sDou = { name: CS + ' · painel DOU (Fundeb em Números)', color: CH.lilas, vals: gk.map(function (k) { return P.douMat[k] || 0; }) };
+  var sL = { name: CS + ' · listas das escolas', color: CH.roxo, vals: gk.map(big) };
+  var ser = []; if (hasMat(P.ofMat)) ser.push(sOf); if (hasMat(P.douMat)) ser.push(sDou); ser.push(sL);
+  h += chartGroups(gk.map(function (k) { return GLAB[k]; }), ser);
+  var NA = '<span class="na">—</span>';
+  var mrows = gk.map(function (k) { return [GLAB[k], n0(P.ofMat[k]), n0(P.douMat[k]), n0(big(k)), ok(P.douMat[k]) ? sN(big(k) - P.douMat[k]) : NA, hasMat(P.ofMat) ? sN(big(k) - (P.ofMat[k] || 0)) : NA]; });
+  mrows.push({ cls: 'tot', cells: ['Total', n0(sumMat(P.ofMat)), n0(sumMat(P.douMat)), n0(C.W.n), hasMat(P.douMat) ? sN(C.W.n - sumMat(P.douMat)) : NA, hasMat(P.ofMat) ? sN(C.W.n - sumMat(P.ofMat)) : NA] });
+  h += table(['Grupo', (A0 - 1) + ' · ' + matA0.replace('/' + A0, ''), CS + ' · painel DOU', CS + ' · listas das escolas', 'Listas − DOU', 'Listas − ' + portS()], mrows);
+  h += '<p class="note">Educação especial = alunos com deficiência, TEA ou altas habilidades em turma de tempo parcial (o aluno em tempo integral entra na etapa integral, com o fator do integral). AEE = dupla matrícula, uma por aluno.</p>';
+  h += '<h4>Leitura</h4><ul>';
+  var ST = segTable(C);
+  if (hasMat(P.douMat)) {
+    var gd = gk.map(function (k) { return { k: k, d: big(k) - (P.douMat[k] || 0), b: P.douMat[k] || 0, l: big(k) }; }).filter(function (x) { return x.b || x.l; });
+    var top3 = gd.slice().sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); });
+    var t = top3[0];
+    if (t && Math.abs(t.d) > 0) {
+      var segs = ST.rows.filter(function (r) { return r.big === t.k && ok(r.dou); });
+      var dU = 0, dC = 0; segs.forEach(function (r) { var d = r.lst - r.dou; if (/Campo/.test(r.label)) dC += d; else dU += d; });
+      var onde = (Math.abs(dU) > Math.abs(t.d) * 0.2 && Math.abs(dC) > Math.abs(t.d) * 0.2) ? ', em escolas urbanas e rurais' : (Math.abs(dC) > Math.abs(dU) ? ', concentradas nas escolas do campo' : ', concentradas nas escolas urbanas');
+      var li = '<strong>' + GLAB[t.k] + ':</strong> ' + n0(Math.abs(t.d)) + ' matrículas a ' + (t.d < 0 ? 'menos' : 'mais') + ' nas listas' + onde + '.';
+      var est = gd.filter(function (x) { return x.k !== t.k && x.b > 300 && x.k !== 'aee'; }).sort(function (a, b) { return Math.abs(a.d) / a.b - Math.abs(b.d) / b.b; })[0];
+      if (est && Math.abs(est.d) / est.b < 0.03) li += ' ' + GLAB[est.k] + ' batem (' + n0(est.b) + ' no painel e ' + n0(est.l) + ' nas listas), o que indica que o arquivo traz todas as escolas.';
+      if (t.k === 'eja' && t.d < 0) li += ' O provável é que matrículas de EJA tenham sido excluídas ou corrigidas depois da divulgação preliminar.';
+      else if (t.k === 'ef_int' || t.k === 'creche' || t.k === 'pre') li += t.d > 0 ? ' A diferença vem do enquadramento no tempo integral: as listas somam escolarização, atividade complementar e AEE (regra do INEP), e o painel preliminar pode não ter considerado essas turmas.' : ' Confira o horário das turmas de tempo integral e das atividades complementares no Educacenso.';
+      else if (t.d < 0) li += ' O provável é que matrículas tenham sido excluídas ou corrigidas depois da divulgação preliminar, ou migrado para o tempo integral.';
+      var pris = R.schools.reduce(function (a, s) { return a + (s.ejaPris || 0); }, 0);
+      if (pris && t.k === 'eja') li += ' Há ' + n0(pris) + ' alunos de EJA em turmas de unidade prisional, todos contados.';
+      h += '<li>' + li + '</li>';
+    }
+  }
+  if (hasMat(P.ofMat)) {
+    var go = gk.map(function (k) { return { k: k, d: big(k) - (P.ofMat[k] || 0), b: P.ofMat[k] || 0 }; }).filter(function (x) { return Math.abs(x.d) >= Math.max(20, x.b * 0.03); }).sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); });
+    var dTo = C.W.n - sumMat(P.ofMat);
+    var li0 = '<strong>Contra o oficial de ' + A0 + ':</strong> o cálculo de ' + A0 + ' (' + portC() + ') usou ' + n0(sumMat(P.ofMat)) + ' matrículas do Censo ' + (A0 - 1) + '; as listas do Censo ' + CS + ' têm ' + n0(C.W.n) + ' (' + sN(dTo) + ', ' + pct(rel(C.W.n, sumMat(P.ofMat))) + ').';
+    if (go.length) li0 += ' ' + go.slice(0, 4).map(function (x) { return GLAB[x.k] + ' ' + sN(x.d); }).join('; ') + '.';
+    else li0 += ' Nenhum grupo muda mais de 3%.';
+    if (of && ok(of.mpf)) li0 += ' As matrículas ponderadas VAAF passam de ' + n1(of.mpf) + ' para ' + n1(rec.mpf) + ' (' + sN1(rec.mpf - of.mpf) + ').';
+    h += '<li>' + li0 + '</li>';
+  }
+  var intL = big('ef_int'), intD = P.douMat.ef_int;
+  h += '<li><strong>Tempo integral:</strong> com a regra do INEP (turma + atividade complementar + AEE ≥ 7 horas diárias), o EF integral das listas (' + n0(intL) + ')' + (ok(intD) ? (Math.abs(intL - intD) <= Math.max(50, intD * 0.05) ? ' fica perto do painel (' + n0(intD) + ')' : ' fica ' + (intL > intD ? 'acima' : 'abaixo') + ' do painel (' + n0(intD) + ')') : '') + '. ' + (fl.integralPorAC ? n0(fl.integralPorAC) + (fl.integralPorAC === 1 ? ' aluno só chega' : ' alunos só chegam') + ' ao integral somando a atividade complementar' : 'Nenhum aluno depende da atividade complementar para chegar ao integral') + (fl.integralPorAEE ? '; se o horário do AEE não for somado, cerca de ' + n0(fl.integralPorAEE) + ' alunos deixariam de ser integrais' : '') + '.</li>';
+  if (hasMat(P.douMat)) {
+    var mais = gd.filter(function (x) { return x.k !== (t && t.k) && x.d > 0 && x.d >= Math.max(20, x.b * 0.03); }).map(function (x) { return x.k; });
+    var menos = gd.filter(function (x) { return x.k !== (t && t.k) && x.d < 0 && -x.d >= Math.max(20, x.b * 0.03); }).map(function (x) { return x.k; });
+    var nm = function (ks) { var a = ks.map(function (k) { return GLAB[k].replace('Educação especial', 'educação especial').replace('Anos', 'anos').replace('Pré-escola', 'pré-escola').replace('Creche', 'creche'); }); return a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0]; };
+    if (mais.length) h += '<li><strong>' + nm(mais).replace(/^./, function (c) { return c.toUpperCase(); }) + ':</strong> as listas têm mais ' + nm(mais) + ' que o painel, o que soma recursos.</li>';
+    if (menos.length) h += '<li><strong>' + nm(menos).replace(/^./, function (c) { return c.toUpperCase(); }) + ':</strong> as listas têm menos ' + nm(menos) + ' que o painel, o que reduz o repasse.</li>';
+  }
+  var extra = [];
+  if (fl.duplicados.length) extra.push(n0(fl.duplicados.length) + ' alunos com escolarização em duas escolas (contada uma matrícula)');
+  if (fl.soAEE) extra.push(n0(fl.soAEE) + (fl.soAEE === 1 ? ' aluno' : ' alunos') + ' só com AEE na rede (contam apenas a dupla matrícula)');
+  if (fl.idadeForaEtapa) extra.push(n0(fl.idadeForaEtapa) + ' crianças de creche/pré com idade fora da etapa em 31/03/' + CS);
+  if (tf.salaAnexa) extra.push(n0(tf.salaAnexa) + ' turmas em sala anexa (o fator do campo segue a escola)');
+  if (fl.semTurma) extra.push(n0(fl.semTurma) + ' alunos com vínculo em turma ausente da lista de turmas');
+  if (extra.length) h += '<li><strong>Pontos a conferir no Censo:</strong> ' + extra.join('; ') + '.</li>';
+  h += '</ul></section>';
+
+  // ---- 4. De onde vem a diferença
+  h += '<section id="s4"><h3><span class="n">4</span>De onde vem a diferença</h3>';
+  if (BR.base && dou) {
+    h += '<p>Ponte entre a previsão do Fundeb em Números e o recálculo, trocando um grupo de matrículas por vez (efeito em Fundo + VAAT):</p>';
+    var steps = BR.rows.filter(function (r) { return ok(r.tot) && (r.nB || r.nL); });
+    var sumG = steps.reduce(function (a, r) { return a + r.tot; }, 0), resid = rec.total - dou.total - sumG;
+    var wsteps = steps.map(function (r) { return { label: GLAB[r.k], d: r.tot }; });
+    if (Math.abs(resid) >= 0.05e6) wsteps.push({ label: 'Outros efeitos', d: resid });
+    h += chartBridge({ label: 'Fundeb em Números', v: dou.total }, wsteps, { label: 'Recalculado', v: rec.total });
+    var ordR = steps.slice().sort(function (a, b) { return Math.abs(b.tot) - Math.abs(a.tot); });
+    var brows = ordR.map(function (r) { return [GLAB[r.k], sN(r.dn), sN1(r.dMPf), mBRL(r.dF), mBRL(r.dT), mBRL(r.tot)]; });
+    if (Math.abs(resid) >= 1) brows.push(['Outros efeitos (localização campo, ponderação por segmento, arredondamentos)', '', '', '', '', mBRL(resid)]);
+    brows.push({ cls: 'tot', cells: ['Diferença total', sN(rec.n - dou.n), sN1(rec.mpf - dou.mpf), mBRL(rec.fundo - dou.fundo), mBRL((rec.complVAAT || 0) - (dou.complVAAT || 0)), mBRL(rec.total - dou.total)] });
+    h += table(['Grupo', 'Matrículas', 'Ponderadas VAAF', 'Efeito no Fundo', 'Efeito no VAAT', 'Efeito total'], brows);
+    h += '<p class="note">Efeito no Fundo = diferença de matrículas × peso VAAF médio do grupo × ' + (P.recebeVAAF ? 'VAAF mínimo' : 'VAAF estadual') + '. Efeito no VAAT = diferença × peso VAAT médio × VAAT mínimo' + (BR.vaatOn ? ', porque a rede fica abaixo do VAAT mínimo com a receita vinculada fixa.' : '; é zero porque a rede não recebe complementação VAAT.') + '</p>';
+  } else {
+    h += '<p>Sem a previsão do "Fundeb ' + A + ' em Números" para este ente, não há ponte a fazer. A tabela mostra quanto cada grupo das listas gera no recálculo.</p>';
+    h += table(['Grupo', 'Matrículas', 'Ponderadas VAAF', 'Valor no Fundo', 'Ponderadas VAAT', 'Valor no VAAT'], gk.map(function (k) { var b = C.W.byBig[k] || { n: 0, mpf: 0, mpt: 0 }; return [GLAB[k], n0(b.n), n1(b.mpf), mBRL(b.mpf * C.vaafRef), n1(b.mpt), mBRL(BR.vaatOn ? b.mpt * P.vaatMin : 0)]; }));
+  }
+  h += '</section>';
+
+  // ---- 5. Sensibilidade à receita do VAAT
+  h += '<section id="s5"><h3><span class="n">5</span>Sensibilidade à receita do VAAT</h3>';
+  if (ok(C.rtBase)) {
+    var rtOf = of && ok(of.rt) ? of.rt : null;
+    h += '<p>A complementação VAAT depende da receita vinculada da rede (RT). ' + (P.cod ? 'O Fundeb em Números usa ' + mBRL(C.rtBase) + ' (receitas de ' + (A - 2) + ', matriz SIOPE/Tesouro/PDDE/royalties)' : 'O recálculo usa ' + mBRL(C.rtBase)) + (ok(rtOf) ? ', ' + pct(rel(C.rtBase, rtOf)) + ' em relação aos ' + mBRL(rtOf) + ' do cálculo de ' + A0 : '') + '. Os arquivos não trazem dados do SIOPE, então esse valor não pôde ser conferido. Ele pesa muito na previsão:</p>';
+    var sc = [];
+    var line = function (nome, n, rt, mpf, mpt, fundo, vaar) {
+      var cv = Math.max(0, P.vaatMin * mpt - rt); if (!P.vaatElegivel) cv = 0;
+      var tot = fundo + cv + vaar;
+      return [nome, n0(n), mBRL(rt), brl2(rt / mpt), mBRL(cv), mBRL(tot), of ? pct(rel(tot, of.total)) : '—', tot];
+    };
+    if (dou && ok(dou.mpt)) { var la = line(A + ' · Fundeb em Números', dou.n, dou.rt, dou.mpf, dou.mpt, dou.fundo, dou.vaar || 0); if (ok(dou.complVAAT)) { la[3] = brl2(dou.vaatAntes); la[4] = mBRL(dou.complVAAT); la[5] = mBRL(dou.total); la[6] = of ? pct(rel(dou.total, of.total)) : '—'; } sc.push(la); }
+    var lr = line(A + ' · recalculado', rec.n, C.rtBase, rec.mpf, rec.mpt, rec.fundo, rec.vaar || 0); sc.push(lr);
+    var lr26 = null;
+    if (ok(rtOf)) { lr26 = line(A + ' · recalculado, RT igual a ' + A0, rec.n, rtOf, rec.mpf, rec.mpt, rec.fundo, rec.vaar || 0); sc.push(lr26); if (dou && ok(dou.mpt)) sc.push(line(A + ' · Fundeb em Números, RT igual a ' + A0, dou.n, rtOf, dou.mpf, dou.mpt, dou.fundo, dou.vaar || 0)); }
+    h += table(['Cenário', 'Matrículas', 'RT', 'VAAT antes', 'Compl. VAAT', 'Total', 'Var. sobre ' + A0], sc.map(function (r) { return r.slice(0, 7); }));
+    h += '<p>' + (lr26 ? 'Se a receita vinculada de ' + (A - 2) + ' for igual à de ' + A0 + ', o total recalculado fica em ' + mBRL(lr26[7]) + '. ' : '') + 'Cada R$ 1,00 a mais de receita reduz a complementação VAAT em R$ 1,00 enquanto a rede estiver abaixo do VAAT mínimo; a partir de ' + mBRL(P.vaatMin * rec.mpt) + ' ela zera. <strong>Recomendação:</strong> conferir no SIOPE as receitas de ' + (A - 2) + ' da rede antes de usar qualquer valor de VAAT em planejamento.</p>';
+  } else {
+    h += '<p>Sem a receita vinculada (RT) não é possível calcular a complementação VAAT. Informe a RT do ano-base ou os dados oficiais do ano anterior no painel ao lado.</p>';
+  }
+  h += '</section>';
+
+  // ---- 6. Matrículas por escola
+  h += '<section id="s6"><h3><span class="n">6</span>Matrículas por escola</h3>';
+  var INF = /^(creche|pre|ee_creche|ee_pre)/, FUND = /^(ai|af|ef_int|ee_fund)$/, EJA = /^(eja|ee_eja)/;
+  var locLab = function (s) { var b = s.localizacao === 'Rural' ? 'Rural' : 'Urbana'; return s.loc === 'i' ? b + ' · terra indígena' : s.loc === 'q' ? b + ' · quilombo' : (s.campoRes || s.campoLD) ? b + '*' : b; };
+  var esc6 = R.schools.map(function (s) {
+    var m = s.mat, tot = 0, inf = 0, fu = 0, ej = 0;
+    Object.keys(m).forEach(function (k) { if (k === 'aee') return; tot += m[k]; if (INF.test(k)) inf += m[k]; else if (FUND.test(k)) fu += m[k]; else if (EJA.test(k)) ej += m[k]; });
+    return { s: s, tot: tot, cells: [esc(s.nome), locLab(s), n0(s.turmas), n0(tot), n0(inf), n0(fu), n0(ej), n0(s.ejaPris || 0), n0(s.integral), n0(s.pcd), n0(m.aee || 0), n0(s.docentes), n0(s.temporarios || 0)] };
+  }).sort(function (a, b) { return b.tot - a.tot; });
+  h += table(['Escola', 'Local', 'Turmas', 'Matr.', 'Infantil', 'Fund.', 'EJA', 'EJA prisional', 'Integral', 'Ed. esp.', 'AEE', 'Docentes', 'Temp.'], esc6.map(function (x) { return x.cells; }), { cls: 'esc' });
+  var cRes = R.schools.filter(function (s) { return s.campoRes && s.loc === '1'; });
+  var cLD = R.schools.filter(function (s) { return s.campoLD && s.loc === '1'; });
+  if (cRes.length || cLD.length) h += '<p class="note">* Escola urbana tratada como campo pela NT Conjunta nº 6/2026' + (cRes.length ? ' (50% ou mais de alunos de residência rural' + (cLD.length ? ', ou localização diferenciada em assentamento ou área de povos e comunidades tradicionais)' : ')') : ' (localização diferenciada em assentamento ou área de povos e comunidades tradicionais)') + '. Ver "Escolas do campo" abaixo.</p>';
+  // ---- Escolas do campo (caracterização)
+  var ORD = ['creche', 'pre', 'ai', 'af', 'ef_int', 'eja', 'ee', 'outros'];
+  var etapasDe = function (s) {
+    var b = {}; Object.keys(s.mat).forEach(function (k) { if (k === 'aee') return; var g = bigOfSeg(k); b[g] = (b[g] || 0) + s.mat[k]; });
+    var out = ORD.filter(function (g) { return b[g]; }).map(function (g) { return GLAB[g] + ' ' + n0(b[g]); });
+    if (s.mat.aee) out.push('AEE ' + n0(s.mat.aee));
+    return out.join('; ');
+  };
+  var totDe = function (s) { var t = 0; Object.keys(s.mat).forEach(function (k) { if (k !== 'aee') t += s.mat[k]; }); return t; };
+  var pctR = function (s) { return ok(s.pctRural) ? fN1.format(s.pctRural * 100) + '%' : '—'; };
+  var campoEsc = R.schools.filter(function (s) { return s.campo && s.loc === '1'; }).sort(function (a, b) { return totDe(b) - totDe(a); });
+  var urbEsc = R.schools.filter(function (s) { return s.loc === '0'; });
+  var pertoEsc = urbEsc.filter(function (s) { return (s.pctRural || 0) >= 0.30; }).sort(function (a, b) { return b.pctRural - a.pctRural; });
+  var totCampo = campoEsc.reduce(function (a, s) { return a + totDe(s); }, 0), totRede = R.schools.reduce(function (a, s) { return a + totDe(s); }, 0);
+  h += '<h4>Escolas do campo</h4>';
+  h += '<p>O que é escola do campo: pelo Decreto nº 7.352/2010 (art. 1º, § 1º, II), é a escola situada em área rural, conforme definida pelo IBGE, ou a situada em área urbana que atenda predominantemente a populações do campo. São populações do campo (inciso I) os agricultores familiares, extrativistas, pescadores artesanais, ribeirinhos, assentados e acampados da reforma agrária, trabalhadores assalariados rurais, quilombolas, caiçaras, povos da floresta, caboclos e outros que produzam suas condições materiais de existência a partir do trabalho no meio rural. Turmas anexas de escola com sede urbana que funcionem nessas condições também são do campo (§ 2º).</p>';
+  h += '<p>No Fundeb, a Nota Técnica Conjunta nº 6/2026 transforma essa definição em critérios do Censo Escolar, e qualquer um deles basta: (1) localização da escola rural; (2) escola urbana com 50% ou mais de alunos de residência rural, que é como o FNDE mede o "predominantemente", contando todos os alunos distintos da escola e incluindo os que moram em assentamentos e em áreas de povos e comunidades tradicionais; (3) escola urbana com localização diferenciada em área de assentamento ou de povos e comunidades tradicionais. Escolas em terra indígena ou em área remanescente de quilombo não entram como campo: recebem o multiplicador próprio de 1,40. As listas enviadas permitem conferir os critérios 1 e 2; o critério 3 depende do cadastro da escola no Censo e é marcado no painel "Localização diferenciada das escolas" (ver a subseção seguinte).</p>';
+  if (campoEsc.length) {
+    var nRur = campoEsc.filter(function (s) { return s.localizacao === 'Rural'; }).length;
+    var partes = [nRur + (nRur === 1 ? ' por ter' : ' por terem') + ' localização rural no Censo'];
+    if (cRes.length) partes.push(cRes.length + (cRes.length === 1 ? ' escola urbana' : ' escolas urbanas') + ' pela regra dos 50% de alunos de residência rural');
+    if (cLD.length) partes.push(cLD.length + (cLD.length === 1 ? ' escola urbana' : ' escolas urbanas') + ' por estar em assentamento ou área de povos e comunidades tradicionais');
+    h += '<p>' + campoEsc.length + ' das ' + R.schools.length + ' escolas recebem o multiplicador do campo (×' + fN2.format(ok(P.fatorCampo) ? P.fatorCampo : 1.15) + '): ' + partes.join(', ').replace(/, ([^,]*)$/, ' e $1') + '. Juntas, têm ' + n0(totCampo) + ' matrículas de escolarização, ' + (totRede ? fN1.format(totCampo / totRede * 100) : '0') + '% da rede. O percentual de residência rural conta todos os alunos distintos da escola, incluídos os de assentamentos e de povos e comunidades tradicionais.</p>';
+    h += table(['Escola', 'Localização no Censo', 'Critério do campo', 'Alunos de residência rural', 'Matrículas', 'Etapas (matrículas)'], campoEsc.map(function (s) {
+      return [esc(s.nome), s.localizacao === 'Rural' ? 'Rural' : 'Urbana', s.localizacao === 'Rural' ? 'Localização rural' : s.campoRes ? 'NT 6/2026: 50% ou mais de residência rural' : 'NT 6/2026: escola em ' + (s.locDif === 'assentamento' ? 'assentamento' : 'área de povos e comunidades tradicionais'), pctR(s), n0(totDe(s)), etapasDe(s)];
+    }), { cls: 'esc', left: [2, 5], caption: 'Escolas do campo' });
+  } else h += '<p>Nenhuma escola da rede tem localização rural ou 50% ou mais de alunos de residência rural.</p>';
+  if (pertoEsc.length) {
+    h += '<p>Escolas urbanas que não chegam aos 50% mas têm 30% ou mais de alunos de residência rural. Se o percentual passar de 50% no próximo Censo, passam a campo:</p>';
+    h += table(['Escola', 'Alunos de residência rural', 'Faltam para 50%', 'Matrículas', 'Etapas (matrículas)'], pertoEsc.map(function (s) {
+      return [esc(s.nome), pctR(s), fN1.format((0.5 - s.pctRural) * 100) + ' p.p.', n0(totDe(s)), etapasDe(s)];
+    }), { cls: 'esc', left: [4], caption: 'Escolas urbanas perto do limite de 50% de residência rural' });
+  } else if (urbEsc.length) {
+    var mx = urbEsc.slice().sort(function (a, b) { return (b.pctRural || 0) - (a.pctRural || 0); })[0];
+    h += '<p>Nenhuma escola urbana fica perto do limite: a de maior percentual é ' + esc(mx.nome) + ', com ' + pctR(mx) + ' de alunos de residência rural.</p>';
+  }
+  // ---- Localização diferenciada (escolas e matrículas)
+  h += '<h4>Localização diferenciada</h4>';
+  var ldOn = P.ldAluno !== false, fcS = fN2.format(ok(P.fatorCampo) ? P.fatorCampo : 1.15);
+  h += '<p>O Censo Escolar registra a localização diferenciada em dois cadastros: o da <strong>escola</strong> (área de assentamento, terra indígena, área remanescente de quilombo ou área de povos e comunidades tradicionais) e o do <strong>aluno</strong> (local de residência). A planilha de filtragem da Nota Técnica Conjunta nº 6/2026 classifica cada matrícula pela coluna "Localização Diferenciada", com os códigos 3 = quilombola, 2 = indígena, 1 = assentamento, 8 = comunidades tradicionais e 7 = não. Com isso: matrícula quilombola ou indígena recebe o multiplicador 1,40 em todas as etapas, exceto o AEE; matrícula em assentamento ou em área de povos e comunidades tradicionais de escola urbana entra como campo (×' + fcS + '). Escola marcada como terra indígena ou quilombo leva todas as suas matrículas para 1,40.</p>';
+  h += '<p>' + (ldOn ? 'Neste relatório, a localização diferenciada da <strong>residência do aluno</strong> foi aplicada matrícula a matrícula: o aluno que mora em comunidade quilombola entra no segmento "Quilombola", o que mora em terra indígena entra no "Indígena", e o que mora em assentamento ou comunidade tradicional entra no "Campo".' : 'Neste relatório, só a localização diferenciada da <strong>escola</strong> foi aplicada; a residência do aluno não mudou o segmento.') + ' A opção fica no painel "Localização diferenciada das escolas". Para conferir, compare na seção 7 os segmentos Quilombola, Indígena e Campo das listas com os do painel do FNDE (coluna DOU).</p>';
+  var ldAlt = null;
+  if (!isSample && lastLists) {
+    try {
+      var Rk = R, Ralt = E.classify(lastLists, { limiarSemanal: P.limiar || 35, locDifEscola: P.locDif || {}, ldAluno: !ldOn });
+      R = Ralt; var Calt = compute(); R = Rk;
+      ldAlt = { total: Calt.rec.total, mpf: Calt.rec.mpf, mpt: Calt.rec.mpt };
+    } catch (e) { R = Rk; ldAlt = null; }
+  }
+  if (ldAlt && ok(ldAlt.total) && ok(C.rec.total)) {
+    var dLD = ldOn ? C.rec.total - ldAlt.total : ldAlt.total - C.rec.total;
+    h += '<p>Impacto da residência do aluno: aplicando-a, o repasse estimado fica em ' + mBRL(ldOn ? C.rec.total : ldAlt.total) + '; sem ela, em ' + mBRL(ldOn ? ldAlt.total : C.rec.total) + ' (diferença de ' + mBRL(dLD) + ', ' + sN1((ldOn ? C.rec.mpf - ldAlt.mpf : ldAlt.mpf - C.rec.mpf)) + ' matrículas ponderadas VAAF).</p>';
+  }
+  var ldEsc = R.schools.filter(function (s) { return s.locDif; }).sort(function (a, b) { return totDe(b) - totDe(a); });
+  if (ldEsc.length) {
+    var totLD = ldEsc.reduce(function (a, s) { return a + totDe(s); }, 0);
+    h += '<p>Escolas em área diferenciada (marcadas no painel, conforme o cadastro da escola no Censo): ' + ldEsc.length + ', com ' + n0(totLD) + ' matrículas de escolarização.' + (P.locDifFonte ? ' ' + esc(P.locDifFonte) : '') + '</p>';
+    h += table(['Escola', 'Localização no Censo', 'Localização diferenciada', 'Multiplicador', 'Matrículas', 'Etapas (matrículas)'], ldEsc.map(function (s) {
+      var mult = s.loc === 'i' || s.loc === 'q' ? '1,40' : s.loc === '1' ? fN2.format(ok(P.fatorCampo) ? P.fatorCampo : 1.15) + ' (campo)' : '1,00';
+      return [esc(s.nome), s.localizacao, LDNOME[s.locDif] || s.locDif, mult, n0(totDe(s)), etapasDe(s)];
+    }), { cls: 'esc', left: [2, 5], caption: 'Escolas em localização diferenciada' });
+  } else {
+    h += '<p>Nenhuma escola foi marcada como situada em área diferenciada, então nenhuma matrícula recebeu o multiplicador 1,40 nem virou campo por esse motivo. As listas do Educacenso não trazem esse campo do cadastro da escola: confira cada escola no Educacenso e, se for o caso, marque-a no painel "Localização diferenciada das escolas" para refazer o cálculo.</p>';
+  }
+  var LDK = E.LD_CATS || ['assentamento', 'tradicionais', 'quilombola', 'indigena'];
+  var resEsc = R.schools.filter(function (s) { return s.matLD && LDK.some(function (k) { return s.matLD[k]; }); });
+  var totRes = {}, totResAll = 0;
+  LDK.forEach(function (k) { totRes[k] = 0; });
+  resEsc.forEach(function (s) { LDK.forEach(function (k) { totRes[k] += s.matLD[k] || 0; totResAll += s.matLD[k] || 0; }); });
+  if (resEsc.length) {
+    h += '<p>Matrículas de alunos que moram em área diferenciada (cadastro do aluno): ' + n0(totResAll) + ', ' + (totRede ? fN1.format(totResAll / totRede * 100) : '0') + '% das matrículas de escolarização da rede, em ' + resEsc.length + (resEsc.length === 1 ? ' escola' : ' escolas') + '. ' + LDK.filter(function (k) { return totRes[k]; }).map(function (k) { return LDNOME[k] + ': ' + n0(totRes[k]); }).join('; ') + '.</p>';
+    var rowsR = resEsc.sort(function (a, b) { var ta = 0, tb = 0; LDK.forEach(function (k) { ta += a.matLD[k] || 0; tb += b.matLD[k] || 0; }); return tb - ta; }).map(function (s) {
+      var t = 0; LDK.forEach(function (k) { t += s.matLD[k] || 0; });
+      return [esc(s.nome), locLab(s).replace('*', '')].concat(LDK.map(function (k) { return n0(s.matLD[k] || 0); })).concat([n0(t), totDe(s) ? fN1.format(t / totDe(s) * 100) + '%' : '—']);
+    });
+    rowsR.push({ cls: 'tot', cells: ['Total', ''].concat(LDK.map(function (k) { return n0(totRes[k]); })).concat([n0(totResAll), totRede ? fN1.format(totResAll / totRede * 100) + '%' : '—']) });
+    h += table(['Escola', 'Local', 'Assentamento', 'Povos e comunidades tradicionais', 'Quilombo', 'Terra indígena', 'Total', '% da escola'], rowsR, { cls: 'esc', caption: 'Matrículas de alunos residentes em área diferenciada' });
+    if (R.ldSeg && Object.keys(R.ldSeg).length) {
+      h += '<p>Os mesmos alunos por segmento do Fundeb, para conferir a ponderação. Cada matrícula fica na etapa, jornada e modalidade da turma; a localização (urbana, campo, indígena ou quilombola) ' + (ldOn ? 'segue a residência diferenciada do aluno ou, se a escola estiver marcada como terra indígena ou quilombo, a da escola.' : 'segue a escola.') + '</p>';
+      var segRows = Object.keys(R.ldSeg).map(function (k) {
+        var p = k.split('|'), g0 = p[0] === 'eja_fic' ? 'eja' : p[0], l = p[1], espK = p[2] === 'esp';
+        var lab = (FNDE_NOME[g0] || groupLabel(g0)) + (l === '1' ? ' Campo' : l === 'i' ? ' Indígena' : l === 'q' ? ' Quilombola' : '') + (espK ? ' Especial' : '');
+        var f = P.fatores[p[0]] || [1, 1], m = E.NO_CAMPO[p[0]] ? 1 : l === '1' ? (ok(P.fatorCampo) ? P.fatorCampo : 1.15) : (l === 'i' || l === 'q') ? E.LOC_IQ : 1;
+        var t = 0; LDK.forEach(function (c) { t += R.ldSeg[k][c] || 0; });
+        return { t: t, cells: [esc(lab), f4(f[0] * m), f4(f[1] * m)].concat(LDK.map(function (c) { return n0(R.ldSeg[k][c] || 0); })).concat([n0(t)]) };
+      });
+      var byLab = {}; segRows.forEach(function (x) { var k = x.cells.slice(0, 3).join('|'); if (!byLab[k]) byLab[k] = { t: 0, cells: x.cells.slice(0, 3), v: [0, 0, 0, 0] }; var y = byLab[k]; y.t += x.t; x.cells.slice(3, 7).forEach(function (c, i) { y.v[i] += +String(c).replace(/\./g, '') || 0; }); });
+      segRows = Object.keys(byLab).map(function (k) { var y = byLab[k]; return { t: y.t, cells: y.cells.concat(y.v.map(n0)).concat([n0(y.t)]) }; }).sort(function (a, b) { return b.t - a.t; }).map(function (x) { return x.cells; });
+      h += table(['Segmento', 'Fator VAAF', 'Fator VAAT', 'Assentamento', 'Povos e comunidades tradicionais', 'Quilombo', 'Terra indígena', 'Total'], segRows, { cls: 'esc', caption: 'Alunos residentes em área diferenciada por segmento do Fundeb' });
+    }
+    var alerta = R.schools.filter(function (s) { return !s.locDif && s.resLDpct && ((s.resLDpct.quilombola || 0) >= 0.5 || (s.resLDpct.indigena || 0) >= 0.5 || (s.loc === '0' && ((s.resLDpct.assentamento || 0) + (s.resLDpct.tradicionais || 0)) >= 0.5)); });
+    if (alerta.length) h += '<p class="note">Vale conferir o cadastro de ' + alerta.map(function (s) { return esc(s.nome); }).join(', ') + ': metade ou mais dos alunos mora em área diferenciada, e a escola pode estar na mesma área.</p>';
+  } else h += '<p>Nenhum aluno da rede tem residência registrada em área diferenciada.</p>';
+  var pf = R.prof;
+  h += '<p>Perfil da rede nas listas: ' + R.schools.length + ' escolas, ' + n0(R.nTurmas || R.schools.reduce(function (a, s) { return a + s.turmas; }, 0)) + ' turmas, ' + n0(R.nEsc || C.W.n - big('aee')) + ' alunos com matrícula de escolarização, ' + n0(pf.docentes) + ' docentes (' + n0(pf.temporarios) + ' com contrato temporário, ' + (pf.docentes ? fN1.format(pf.temporarios / pf.docentes * 100) : '0') + '%; ' + n0(pf.superior) + ' com educação superior) e ' + n0(pf.apoio + pf.auxiliares) + ' auxiliares e profissionais de apoio.</p>';
+  h += '</section>';
+
+  // ---- 7. Matrículas por segmento do Fundeb
+  h += '<section id="s7"><h3><span class="n">7</span>Matrículas por segmento do Fundeb</h3>';
+  var NSE = ok(P.nse) ? P.nse : 1, DREC = ok(P.drec) ? P.drec : 1;
+  var locMult = function (r) { var lk = r.k.split('|')[1]; return lk === 'c' ? (ok(P.fatorCampo) ? P.fatorCampo : 1.15) : (lk === 'i' || lk === 'q') ? 1.4 : 1; };
+  var locNome = function (r) { var lk = r.k.split('|')[1]; return lk === 'c' ? 'campo' : lk === 'i' ? 'indígena' : lk === 'q' ? 'quilombola' : '—'; };
+  h += '<p>Cada matrícula recebe ponderadores que se multiplicam: o fator da etapa, modalidade e jornada (Res. CIF nº 5/2024, VAAF e VAAT), o multiplicador de localização da escola (campo ' + fN2.format(ok(P.fatorCampo) ? P.fatorCampo : 1.15) + '; terra indígena ou área quilombola 1,40) e os indicadores da rede: nível socioeconômico (NSE ' + fN6.format(NSE) + ') e disponibilidade de recursos (DRec ' + fN6.format(DREC) + '). O peso efetivo VAAF = fator × localização × NSE × DRec; o peso efetivo VAAT = fator VAAT × localização × NSE (o DRec não entra no VAAT). Matrículas ponderadas = matrículas × peso efetivo.</p>';
+  h += '<h4>Ponderadores por segmento</h4>';
+  var rp = ST.rows.map(function (r) {
+    var m = locMult(r), bf = ok(r.fa) ? r.fa / m : null, bt = ok(r.ft) ? r.ft / m : null;
+    return [esc(r.label), f4(bf), f4(bt), m === 1 ? '1,00' : fN2.format(m) + ' (' + locNome(r) + ')', f4(r.fa), f4(r.ft), f4(NSE), f4(DREC), f4(ok(r.fa) ? r.fa * NSE * DREC : null), f4(ok(r.ft) ? r.ft * NSE : null)];
+  });
+  h += table(['Segmento', 'Fator etapa VAAF', 'Fator etapa VAAT', 'Localização', 'Fator VAAF', 'Fator VAAT', 'NSE', 'DRec', 'Peso efetivo VAAF', 'Peso efetivo VAAT'], rp);
+  h += '<h4>Matrículas e matrículas ponderadas por segmento</h4>';
+  var tot7 = { of: 0, dou: 0, l: 0, pd: 0, pf: 0, pt: 0 };
+  var r7 = ST.rows.map(function (r) {
+    var wf = ok(r.fa) ? r.fa * NSE * DREC : 0, wt = ok(r.ft) ? r.ft * NSE : 0;
+    var pd = (r.dou || 0) * wf, pf = r.lst * wf, pt = r.lst * wt;
+    tot7.of += r.of || 0; tot7.dou += r.dou || 0; tot7.l += r.lst; tot7.pd += pd; tot7.pf += pf; tot7.pt += pt;
+    return [esc(r.label), ST.hasBase ? n0(r.of || 0) : '—', ST.hasBase ? n0(r.dou || 0) : '—', n0(r.lst), ST.hasBase ? sN(r.lst - (r.of || 0)) : '—', ST.hasBase ? sN(r.lst - (r.dou || 0)) : '—', ST.hasBase ? n1(pd) : '—', n1(pf), ST.hasBase ? sN1(pf - pd) : '—', n1(pt)];
+  });
+  r7.push({ cls: 'tot', cells: ['Total', ST.hasBase ? n0(tot7.of) : '—', ST.hasBase ? n0(tot7.dou) : '—', n0(tot7.l), ST.hasBase ? sN(tot7.l - tot7.of) : '—', ST.hasBase ? sN(tot7.l - tot7.dou) : '—', ST.hasBase ? n1(tot7.pd) : '—', n1(tot7.pf), ST.hasBase ? sN1(tot7.pf - tot7.pd) : '—', n1(tot7.pt)] });
+  h += table(['Segmento', (A0 - 1) + ' · ' + portS(), CS + ' · DOU', CS + ' · listas', 'Listas − ' + portS(), 'Listas − DOU', 'Ponderadas VAAF · DOU', 'Ponderadas VAAF · listas', 'Dif. ponderada VAAF', 'Ponderadas VAAT · listas'], r7);
+  h += '<p class="note">As ponderadas das listas somam ' + n1(tot7.pf) + ' (VAAF) e ' + n1(tot7.pt) + ' (VAAT), os mesmos totais do recálculo na seção 2' + (ST.hasBase && dou && ok(dou.mpf) ? (Math.abs(tot7.pd - dou.mpf) < 0.5 ? '; as do painel DOU somam ' + n1(tot7.pd) + ', o mesmo total usado pelo Fundeb em Números' : '; as do painel DOU somam ' + n1(tot7.pd) + ', contra ' + n1(dou.mpf) + ' usados pelo Fundeb em Números') : '') + '.</p>';
+  if (!ST.hasBase) h += '<p class="note">Sem o detalhe por segmento na base nacional para este ente: só as listas aparecem.</p>';
+  h += '</section>';
+
+  // ---- 8. Método e premissas
+  var semEsp = [];
+  if (!ST.rows.some(function (r) { return /Indígena|Quilombola/.test(r.label) && (r.of || r.dou || r.lst); })) semEsp.push('escolas indígenas, quilombolas');
+  if (!ST.rows.some(function (r) { return /Conveniada/.test(r.label) && (r.of || r.dou || r.lst); })) semEsp.push('conveniadas');
+  if (!tf.classeEspecial) semEsp.push('classes especiais');
+  if (!tf.alternancia) semEsp.push('alternância');
+  var met = [
+    '<strong>Fontes:</strong> listas do Educacenso ' + CS + ' (' + R.schools.length + ' escolas, ' + n0(R.nAlunos) + ' alunos, ' + n0(R.nTurmas || 0) + ' turmas); dados oficiais de ' + A0 + ' da ' + portL() + ', nos arquivos do FNDE (matrículas do Censo ' + (A0 - 1) + ' por categoria de filtragem, matrículas ponderadas VAAF e VAAT, receita total por ente, VAAT e complementações VAAF, VAAT e VAAR); previsão do "Fundeb ' + A + ' em Números" (painel DOU do Censo ' + CS + '); Lei nº 14.113/2020, Resoluções CIF nº 5/2024 (fatores) e nº 10/2024 (NSE e DRec) e regras de filtragem do Censo da Nota Técnica Conjunta nº 6/2026 (anexo).' + (!isSample && lastIgnored.length ? (function () { var o = lastIgnored.filter(function (x) { return !x.dup; }), d = lastIgnored.length - o.length; return ' Escolas e arquivos do zip que não entraram no cálculo: ' + o.map(function (x) { return esc(x.file) + ': ' + esc(x.motivo); }).concat(d ? [d + (d === 1 ? ' lista repetida da mesma escola, contada uma vez' : ' listas repetidas da mesma escola, contadas uma vez')] : []).join('; ') + '.'; })() : ''),
+    (function () {
+      var cv = P.conv, t = '<strong>Rede contra rede:</strong> as listas trazem só as escolas da ' + rede + ' (escolas de outras dependências administrativas são retiradas na leitura do zip), e a comparação com o Fundeb ' + A + ' em Números e com os dados oficiais de ' + A0 + ' é feita com a mesma dependência';
+      var ff = SEGB && SEGB.ficFix && P.cod ? SEGB.ficFix[String(P.cod)] : null;
+      if (ff) t = '<strong>EJA no Fundeb ' + A + ' em Números:</strong> o painel do Censo (DOU) já inclui o Curso FIC integrado à EJA na coluna EJA – Ensino Fundamental, e a base do Fundeb em Números somava as duas colunas. As ' + n0(ff[0] + ff[1]) + ' matrículas repetidas deste ente (' + n0(ff[0]) + ' de EJA e ' + n0(ff[1]) + ' de educação especial na EJA) foram retiradas da previsão, com o peso delas nas matrículas ponderadas, o Fundo e as complementações recalculados. Elas seguem contadas uma vez, na EJA Fundamental e com o fator dela, porque na NT 6/2026 o FIC integrado à EJA de nível fundamental (etapa 73) faz parte desse segmento; só a EJA de nível médio integrada à educação profissional (etapas 67 e 74) tem fator próprio, de 1,35. ' + t;
+      if (!P.cod) return t + '.';
+      if (!cv) return t + ': os dados do FNDE deste ente não têm matrículas de instituições conveniadas, então os números oficiais já são só da ' + rede + '.';
+      return t + ': as matrículas de instituições conveniadas, que entram nos dados do FNDE do ente mas não estão nas listas, foram retiradas dos números oficiais (' + n0(cv.of.n) + ' em ' + A0 + ' e ' + n0(cv.dou.n) + ' na previsão de ' + A + '), junto com o peso delas nas matrículas ponderadas e a parte proporcional do Fundo e da complementação VAAF.';
+    })(),
+    '<strong>Classificação:</strong> cada vínculo virou um segmento: etapa da turma (multi pela etapa de vínculo; unificada 0 a 5 anos pela idade em 31/03/' + CS + '), campo para escola rural ou escola urbana com 50% ou mais de alunos de residência rural (incluídos assentamentos e povos e comunidades tradicionais), integral com 35 h semanais ou mais (2.100 minutos: turma + atividade complementar + AEE), só matrículas presenciais, AEE contado uma vez por aluno, educação especial para aluno com deficiência, TEA ou altas habilidades.' + (semEsp.length ? ' Não há ' + semEsp.join(', ').replace(/, ([^,]*)$/, ' nem $1') + ' na rede.' : ''),
+    '<strong>Ponderação:</strong> MP VAAF = Σ fator × matrículas × NSE (' + fN6.format(P.nse || 1) + ') × DRec (' + fN6.format(P.drec || 1) + '); MP VAAT = Σ fator VAAT × matrículas × NSE.',
+    '<strong>Multiplicador de localização:</strong> desde 2025, a Resolução CIF nº 5/2024 (DOU de 30/07/2024) não tem mais fatores próprios para as escolas do campo, indígenas e quilombolas: o fator da etapa urbana é multiplicado por ' + fN2.format(ok(P.fatorCampo) ? P.fatorCampo : 1.15) + ' quando a escola fica em área rural (campo, 15% a mais) e por 1,40 quando fica em terra indígena ou área remanescente de quilombo (40% a mais), no VAAF e no VAAT, inclusive na educação especial; só o AEE não recebe o multiplicador. Exemplo: anos iniciais urbano 1,00, campo 1,15, indígena ou quilombola 1,40; creche integral urbana 1,55, campo 1,7825. A tabela de fatores detalhados do FNDE usada pelo Fundeb em Números segue a mesma regra em todos os segmentos. Pela Nota Técnica Conjunta nº 6/2026, também é campo a escola urbana que atende 50% ou mais de alunos de residência rural, contados todos os alunos distintos da escola (art. 23, I, b, do Decreto nº 10.656/2021).' + (cRes.length ? ' Nesta rede, ' + cRes.length + (cRes.length > 1 ? ' escolas urbanas passam' : ' escola urbana passa') + ' a campo por essa regra (ver seção 6).' : ' Nesta rede nenhuma escola urbana chega a 50% de alunos de residência rural.') + (function () { var nI = R.schools.filter(function (s) { return s.loc === 'i' || s.loc === 'q'; }).length, nL = R.schools.filter(function (s) { return s.locDif; }).length; return nL ? ' Localização diferenciada da escola informada no painel para ' + nL + (nL === 1 ? ' escola' : ' escolas') + (nI ? ', ' + nI + ' com multiplicador 1,40' : '') + ' (ver seção 6).' : ' As listas não informam se a escola fica em assentamento, terra indígena ou área quilombola; nenhuma escola foi marcada no painel, então nenhuma recebeu o multiplicador 1,40.'; })(),
+    '<strong>Fundo:</strong> ' + (P.recebeVAAF ? (UFN[R.uf] || 'o estado').replace(/^./, function (c) { return c.toUpperCase(); }) + ' recebe complementação VAAF; Fundo da rede = VAAF mínimo (' + brl2(P.vaafMin) + ') × MP VAAF.' : 'O estado não recebe complementação VAAF; Fundo da rede = VAAF do fundo estadual (' + brl2(C.vaafRef) + ') × MP VAAF.'),
+    '<strong>VAAT:</strong> (VAAT mínimo − RT ÷ MP VAAT) × MP VAAT, com a RT de ' + (A - 2) + ' usada pelo Fundeb em Números e VAAT mínimo de ' + brl2(P.vaatMin) + ' (estimativa ' + A + ').',
+    '<strong>VAAR:</strong> ' + (ok(P.vaarAlvo) ? 'valor informado para ' + A + '.' : 'o mesmo do Fundeb em Números (valor de ' + A0 + ' da Portaria nº 11/2026, vigente).'),
+    '<strong>Receitas e fontes:</strong> o oficial de ' + A0 + ' é a receita total por ente da ' + portL() + ': contribuição de estados e municípios ao Fundo (a cesta de 20% de ICMS, ITCMD, IPVA, FPE, FPM, IPI-exportação e da cota-parte do ITR, conforme o art. 3º da Lei nº 14.113/2020, estimada pelo Tesouro por UF) e as complementações da União VAAF, VAAT e VAAR. A previsão de ' + A + ' usa as receitas do Fundeb ' + A + ' em Números: o Fundo de cada UF pela estimativa da Portaria nº 11/2026 (a vigente, que revisou a nº 14/2025), sem crescimento; as complementações da União nos totais nacionais dessa portaria (VAAF 10%, VAAT 10,5% e VAAR 2,5% da contribuição); e, no VAAT, a receita total de ' + (A - 2) + ' de cada rede (SIOPE e Tesouro) com o VAAT mínimo estimado de ' + brl2(P.vaatMin) + '.',
+    '<strong>Limites:</strong> estimativa, não valor oficial. O FNDE usará o resultado final do Censo ' + CS + '. Nenhum dado pessoal foi incluído neste relatório.'
+  ];
+  h += '<section id="s8"><h3><span class="n">8</span>Método e premissas</h3><ol class="met">' + met.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
+  h += '<p class="foot">Tech Play Edu · Relatório gerado a partir dos arquivos enviados pela rede e dos dados do "Fundeb ' + A + ' em Números".</p></section>';
+
+  rep.innerHTML = h;
+  lastC = C;
+}
+var lastC = null;
+
+// ---------- carregar zip ----------
+var statusEl = document.getElementById('status'), prog = document.getElementById('prog');
+function setStatus(msg, cls) { statusEl.className = 'status' + (cls ? ' ' + cls : ''); statusEl.innerHTML = msg; }
+async function handleFile(file) {
+  if (!file) return;
+  if (!/\.zip$/i.test(file.name)) { setStatus('O arquivo precisa ser um .zip com as listas do Educacenso. “' + esc(file.name) + '” não é um zip.', 'err'); return; }
+  if (!window.JSZip || !window.XLSX) { setStatus('As bibliotecas de leitura não carregaram. Recarregue a página e tente de novo.', 'err'); return; }
+  prog.hidden = false; prog.firstChild.style.width = '0';
+  setStatus('Lendo ' + esc(file.name) + '…');
+  try {
+    var buf = await file.arrayBuffer();
+    var res = await E.readZip(JSZip, XLSX, buf, function (i, n, name) { prog.firstChild.style.width = (i / n * 100).toFixed(0) + '%'; setStatus('Lendo ' + i + ' de ' + n + ': ' + esc(name)); });
+    if (!res.lists.length) { setStatus('Nenhuma lista do Educacenso encontrada no zip. Confira se ele traz as planilhas “Relação de Turmas”, “Relação de Alunos” e “Relação de Profissionais”.', 'err'); prog.hidden = true; return; }
+    var fr = E.filterRede(res.lists);
+    res.lists = fr.lists; res.ignored = fr.excluded.concat(res.ignored);
+    if (!res.lists.length) { setStatus('Nenhuma escola da rede foi encontrada no zip.', 'err'); prog.hidden = true; return; }
+    var kinds = { turmas: 0, alunos: 0, prof: 0 };
+    res.lists.forEach(function (l) { kinds[l.kind]++; });
+    if (!kinds.alunos) { setStatus('O zip não traz a “Relação de Alunos”, que é obrigatória para contar as matrículas.', 'err'); prog.hidden = true; return; }
+    var Rn = E.classify(res.lists, {});
+    detail = Rn.detail; R = Rn; isSample = false; fileName = file.name;
+    touched = false; P = loadParams(R); P.limiar = P.limiar || 35;
+    lastLists = res.lists; lastIgnored = res.ignored || [];
+    onLimiar();
+    buildForm(); render();
+    var msg = '<strong>' + esc(R.municipio) + ' (' + esc(R.uf) + ')</strong>, Censo ' + R.censo + ': ' + R.schools.length + ' escolas, ' + kinds.turmas + ' listas de turmas, ' + kinds.alunos + ' de alunos e ' + kinds.prof + ' de profissionais.';
+    if (!kinds.turmas) msg += ' Sem lista de turmas: a carga horária não pôde ser lida e ninguém entra como integral.';
+    if (P.cod) msg += ' Dados oficiais e previsão do Fundeb em Números de ' + esc(P.enteNome) + ' (IBGE ' + P.cod + ') carregados da base nacional.';
+    else if (!ok(P.of.contrib)) msg += ' Município não encontrado na base nacional: escolha o ente em “Parâmetros de cálculo” ou preencha os valores à mão.';
+    if (res.ignored.length) {
+      var igO = res.ignored.filter(function (x) { return !x.dup && !x.dep; }), igD = res.ignored.filter(function (x) { return x.dup; }), igR = res.ignored.filter(function (x) { return x.dep; });
+      var li = function (x) { return '<li><strong>' + esc(x.file) + '</strong>: ' + esc(x.motivo) + '</li>'; };
+      msg += '<details class="ign" open><summary>Não entraram no cálculo: ' + [igR.length ? igR.length + (igR.length === 1 ? ' escola de outra rede' : ' escolas de outras redes') : '', igO.length + igD.length ? (igO.length + igD.length) + (igO.length + igD.length === 1 ? ' arquivo' : ' arquivos') : ''].filter(Boolean).join(' e ') + '</summary><ul>' + (igR.length ? '<li><details open><summary>' + igR.length + (igR.length === 1 ? ' escola excluída' : ' escolas excluídas') + ' por não ser da rede ' + (fr.rede || '') + ' do ente</summary><ul>' + igR.map(li).join('') + '</ul></details></li>' : '') + igO.map(li).join('') +
+        (igD.length ? '<li><details><summary>' + igD.length + (igD.length === 1 ? ' lista repetida' : ' listas repetidas') + ' da mesma escola (já vieram em outro arquivo do zip e foram contadas uma vez)</summary><ul>' + igD.map(li).join('') + '</ul></details></li>' : '') + '</ul></details>';
+    }
+    if (res.sistema) msg += (res.ignored.length ? '' : ' ') + res.sistema + (res.sistema === 1 ? ' arquivo de sistema (pasta __MACOSX ou arquivo oculto) foi desconsiderado.' : ' arquivos de sistema (pasta __MACOSX ou arquivos ocultos) foram desconsiderados.');
+    setStatus(msg);
+  } catch (e) {
+    setStatus('Não foi possível ler o zip: ' + esc(e.message || e) + '. Confira se o arquivo não está corrompido.', 'err');
+  }
+  prog.hidden = true;
+}
+var lastLists = null, lastIgnored = [];
+
+// limiar muda a classificação: reclassifica quando há listas carregadas
+function onLimiar() {
+  if (lastLists) { R = E.classify(lastLists, { limiarSemanal: P.limiar || 35, locDifEscola: P.locDif || {}, ldAluno: P.ldAluno !== false }); detail = R.detail; }
+}
+
+// ---------- exportações ----------
+var downloads = null;
+if (window.claude && window.claude.use) window.claude.use('downloads').then(function (d) { downloads = d; if (!d) noDl(); }).catch(noDl);
+else downloads = { save: function (o) { // fora do claude.ai (portal Fundeb integrado): download direto pelo navegador
+  var blob = o.data instanceof Blob ? o.data : new Blob([o.data], { type: /\.html$/.test(o.filename) ? 'text/html;charset=utf-8' : 'application/octet-stream' });
+  var u = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = u; a.download = o.filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(u); }, 10000); return Promise.resolve();
+} };
+function noDl() { ['bHtml', 'bXlsx', 'bDocx', 'bDocxAbnt', 'bPdf'].forEach(function (id) { document.getElementById(id).disabled = true; }); document.getElementById('dlHint').textContent = 'Downloads indisponíveis nesta visualização. Use “Copiar relatório” e cole no Word ou no Google Docs.'; }
+function baseName() { return 'Conferencia-Fundeb-' + P.anoAlvo + '-' + (R.municipio || 'municipio').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-') + '-' + R.uf; }
+function reportHTML() {
+  var css = document.querySelector('style').textContent;
+  var foot = 'Tech Play Edu · Fundeb ' + P.anoAlvo + ' · ' + R.municipio + ' (' + R.uf + ') · página ';
+  var extra = ' body{max-width:880px;margin:0 auto;padding:32px 16px 48px;background:#FFFFFF} .report{border:0;padding:0;background:#FFFFFF} @media print{body{padding:0;max-width:none} @page{@bottom-center{content:"' + foot.replace(/"/g, '') + '" counter(page) "/" counter(pages)}}}';
+  return '<!doctype html><html lang="pt-BR" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fundeb ' + P.anoAlvo + ' – ' + esc(R.municipio) + ' (' + esc(R.uf) + ')</title><style>' + css + extra + '</style></head><body><article class="report">' + document.getElementById('report').innerHTML + '</article></body></html>';
+}
+async function save(filename, data) {
+  if (!downloads) return;
+  try { await downloads.save({ filename: filename, data: data }); document.getElementById('dlHint').textContent = 'Arquivo baixado: ' + filename; }
+  catch (e) { if (e && e.code !== 'declined') document.getElementById('dlHint').textContent = 'Não foi possível baixar (' + (e.message || e.code) + ').'; }
+}
+// ---------- exportação ABNT (.docx / .pdf) ----------
+var MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+function abntModel() {
+  var hoje = new Date();
+  var mun = R.municipio || 'Município', uf = R.uf || '';
+  var dep = R.schools && R.schools[0] ? E.norm(R.schools[0].dependencia) : 'municipal';
+  var rede = /estadual/.test(dep) ? 'rede estadual' : 'rede municipal';
+  var logo = document.getElementById('logo').src || '';
+  var info = { acesso: hoje.getDate() + ' ' + MESES[hoje.getMonth()] + ' ' + hoje.getFullYear(), censo: R.censo, anoAlvo: P.anoAlvo };
+  return FundebABNT.buildModel(document.getElementById('report'), {
+    instituicao: 'Tech Play Edu.', unidade: 'Financiamento da Educação',
+    titulo: 'Relatório Técnico de Conferência da Previsão do Fundeb ' + P.anoAlvo,
+    subtitulo: mun + (uf ? ' (' + uf + ')' : '') + ' – ' + rede + ' de ensino',
+    local: mun + (uf ? ' – ' + uf : ''), ano: hoje.getFullYear(),
+    natureza: 'Relatório técnico de conferência da previsão do Fundeb ' + P.anoAlvo + ' para a ' + rede + ' de ensino de ' + mun + (uf ? ' (' + uf + ')' : '') + ', elaborado a partir das listas do Censo Escolar ' + R.censo + ' (Educacenso), da ' + portL() + ' e da previsão do Fundeb em Números ' + P.anoAlvo + '.',
+    fonteTabela: 'Fonte: Elaborado pela Tech Play Edu. com base nas listas do Educacenso (INEP, ' + R.censo + '), na ' + portL() + ' e no Fundeb em Números ' + P.anoAlvo + '.',
+    referencias: FundebABNT.referencias(info),
+    logoDataUrl: /^data:image\/png/.test(logo) ? logo : null,
+    logoB64: /^data:image\/png;base64,/.test(logo) ? logo.split(',')[1] : null
+  });
+}
+function abntDocx() { return FundebABNT.buildDocx(JSZip, abntModel()); }
+function abntPdf() { var J = window.jspdf && window.jspdf.jsPDF; if (!J) throw new Error('jsPDF não carregou'); return FundebABNT.buildPdf(J, abntModel()); }
+function modeloDocx() {
+  var logo = document.getElementById('logo').src || '';
+  return FundebDocx.build(JSZip, document.getElementById('report'), { logoB64: /^data:image\/png;base64,/.test(logo) ? logo.split(',')[1] : null, footer: 'Tech Play Edu · Fundeb ' + P.anoAlvo + ' · ' + R.municipio + ' (' + R.uf + ')', title: 'Fundeb ' + P.anoAlvo + ' – ' + R.municipio + ' (' + R.uf + ')' });
+}
+window.__fundebExport = { html: function () { return reportHTML(); }, docxModelo: modeloDocx, docx: abntDocx, pdf: abntPdf, model: abntModel, baseName: function () { return baseName(); } };
+document.getElementById('bDocx').addEventListener('click', function () {
+  document.getElementById('dlHint').textContent = 'Gerando o Word…';
+  modeloDocx().then(function (b) { save(baseName() + '.docx', b); }).catch(function (e) { document.getElementById('dlHint').textContent = 'Não foi possível gerar o Word (' + e.message + ').'; });
+});
+document.getElementById('bDocxAbnt').addEventListener('click', function () {
+  document.getElementById('dlHint').textContent = 'Gerando o Word ABNT…';
+  abntDocx().then(function (b) { save(baseName() + '-ABNT.docx', b); }).catch(function (e) { document.getElementById('dlHint').textContent = 'Não foi possível gerar o Word (' + e.message + ').'; });
+});
+document.getElementById('bPdf').addEventListener('click', function () {
+  document.getElementById('dlHint').textContent = 'Gerando o PDF…';
+  setTimeout(function () { try { save(baseName() + '-ABNT.pdf', abntPdf()); } catch (e) { document.getElementById('dlHint').textContent = 'Não foi possível gerar o PDF (' + e.message + ').'; } }, 30);
+});
+document.getElementById('bHtml').addEventListener('click', function () { save(baseName() + '.html', reportHTML()); });
+document.getElementById('bXlsx').addEventListener('click', function () {
+  var C = lastC || compute();
+  var wb = XLSX.utils.book_new();
+  var g = E.byGroup(R.counts);
+  var rows = [['Segmento', 'Urbano', 'Campo', 'Indígena ou quilombola', 'Total', 'Fator VAAF', 'Fator VAAT', 'MP VAAF', 'MP VAAT']];
+  E.GROUPS.forEach(function (gr) { var x = g[gr.key]; if (!x || !x.total) return; var w = C.W.byGroup[gr.key] || {}; var f = P.fatores[gr.key]; rows.push([gr.label, x.urbano, x.campo, (x.indigena || 0) + (x.quilombola || 0), x.total, f[0], f[1], +(w.mpf || 0).toFixed(4), +(w.mpt || 0).toFixed(4)]); });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Matriculas');
+  var ST = segTable(C);
+  var sg = [['Segmento', 'Fator VAAF', 'Fator VAAT', 'Portaria ' + P.anoAnterior + ' (Censo ' + (P.anoAnterior - 1) + ')', 'Fundeb em Numeros (Censo ' + R.censo + ')', 'Listas das escolas', 'Listas - Portaria', 'Listas - F. em Numeros']];
+  ST.rows.forEach(function (r) { sg.push([r.label, r.fa, r.ft, ST.hasBase ? r.of || 0 : null, ST.hasBase ? r.dou || 0 : null, r.lst, ST.hasBase ? r.lst - (r.of || 0) : null, ST.hasBase ? r.lst - (r.dou || 0) : null]); });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sg), 'Segmentos');
+  var comp = [['Item', 'Oficial ' + P.anoAnterior, 'Fundeb em Numeros', 'Recalculado', 'Recalculado - Fundeb em Numeros', 'Recalculado - Oficial ' + P.anoAnterior]];
+  [['Fundo', 'fundo'], ['Contribuicao', 'contrib'], ['Compl. VAAF', 'complVAAF'], ['Compl. VAAT', 'complVAAT'], ['Compl. VAAR', 'vaar'], ['Total', 'total'], ['Matriculas', 'n'], ['MP VAAF', 'mpf'], ['MP VAAT', 'mpt'], ['RT', 'rt'], ['VAAT antes', 'vaatAntes']].forEach(function (x) {
+    var v = function (o) { return o && ok(o[x[1]]) ? +(+o[x[1]]).toFixed(2) : null; };
+    var a = v(C.of), b = v(C.dou), c = v(C.rec);
+    comp.push([x[0], a, b, c, b != null && c != null ? +(c - b).toFixed(2) : null, a != null && c != null ? +(c - a).toFixed(2) : null]);
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(comp), 'Componentes');
+  var es = [['Código', 'Escola', 'Localização no Censo', 'Localização diferenciada (escola)', 'Multiplicador de localização', 'Campo', 'Critério do campo', '% alunos residência rural', 'Matr. residentes em assentamento', 'Matr. residentes em comunidades tradicionais', 'Matr. residentes em quilombo', 'Matr. residentes em terra indígena', 'Turmas', 'Matrículas', 'Integral', 'PcD', 'AEE', 'Docentes']];
+  R.schools.forEach(function (s) { var t = 0; Object.keys(s.mat).forEach(function (k) { if (k !== 'aee') t += s.mat[k]; }); var rur = s.localizacao === 'Rural'; var ml = s.matLD || {}; es.push([s.codigo, s.nome, s.localizacao, LDNOME[s.locDif] || '', s.loc === 'i' || s.loc === 'q' ? 1.4 : s.loc === '1' ? (ok(P.fatorCampo) ? P.fatorCampo : 1.15) : 1, s.loc === '1' ? 'Sim' : 'Não', s.loc !== '1' ? '' : rur ? 'Localização rural' : s.campoRes ? 'NT 6/2026: 50% ou mais de residência rural' : 'NT 6/2026: localização diferenciada', ok(s.pctRural) ? +(s.pctRural * 100).toFixed(1) : null, ml.assentamento || 0, ml.tradicionais || 0, ml.quilombola || 0, ml.indigena || 0, s.turmas, t, s.integral, s.pcd, s.mat.aee || 0, s.docentes]); });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(es), 'Escolas');
+  if (detail) {
+    var al = [['ID INEP', 'Nome', 'Nascimento', 'Escola', 'Localização', 'Residência em área diferenciada', 'Etapa', 'Grupo Fundeb', 'Campo', 'PcD/TEA/AH', 'Deficiência', 'CH escolarização', 'CH ativ. compl.', 'CH AEE', 'CH total', 'Integral', 'AEE', 'Observações']];
+    detail.forEach(function (d) { al.push([d.id, d.nome, d.nasc, d.escola, d.localizacao, E.ldCat(d.resLocDif) ? d.resLocDif : '', d.etapa, groupLabel(d.grupo), d.campo ? 'Sim' : 'Não', d.pcd ? 'Sim' : 'Não', d.deficiencia, +d.chEsc.toFixed(2), +d.chAC.toFixed(2), +d.chAEE.toFixed(2), +d.chTotal.toFixed(2), d.integral ? 'Sim' : 'Não', d.aee ? 'Sim' : 'Não', d.obs.join('; ')]); });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(al), 'Alunos');
+  }
+  var out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+  save(baseName() + '.xlsx', new Blob([out]));
+});
+document.getElementById('bCopy').addEventListener('click', function () {
+  var el = document.getElementById('report');
+  var html = reportHTML(), text = el.innerText;
+  var done = function () { document.getElementById('dlHint').textContent = 'Relatório copiado. Cole no Word ou no Google Docs.'; };
+  try {
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]).then(done).catch(function () { navigator.clipboard.writeText(text).then(done).catch(selectFallback); });
+    } else if (navigator.clipboard) navigator.clipboard.writeText(text).then(done).catch(selectFallback);
+    else selectFallback();
+  } catch (e) { selectFallback(); }
+  function selectFallback() { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); document.getElementById('dlHint').textContent = 'Relatório selecionado: use Ctrl+C (ou Cmd+C) para copiar.'; }
+});
+document.getElementById('bReset').addEventListener('click', function () {
+  try { localStorage.removeItem(storeKey(R)); } catch (e) {}
+  P = defaults(R); onLimiar(); buildForm(); render();
+});
+
+// ---------- eventos ----------
+var input = document.getElementById('zipInput'), drop = document.getElementById('drop');
+input.addEventListener('change', function () { handleFile(input.files[0]); input.value = ''; });
+['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+drop.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; handleFile(f); });
+document.querySelector('aside').addEventListener('input', function (e) { if (e.target.id === 'zipInput' || /^ld-/.test(e.target.id)) return; readForm(e); });
+document.querySelector('aside').addEventListener('change', function (e) {
+  if (e.target.type === 'checkbox') readForm(e);
+  if (e.target.id === 'p-limiar') { onLimiar(); schedule(); }
+  if (e.target.id === 'p-ldAluno') { onLimiar(); schedule(); }
+  if (/^ld-/.test(e.target.id)) { P.locDif = P.locDif || {}; P.locDif[e.target.id.slice(3)] = e.target.value; touched = true; onLimiar(); saveParams(); schedule(); return; }
+  if (e.target.id === 'p-ente') {
+    var cod = enteFromInput(e.target.value);
+    if (!cod) { document.getElementById('enteHint').textContent = 'Escolha um ente da lista (nome · código IBGE).'; return; }
+    var keep = { limiar: P.limiar, fatores: P.fatores, fatorCampo: P.fatorCampo, ldAluno: P.ldAluno !== false };
+    if (touched) { keep.locDif = P.locDif || {}; keep.locDifFonte = P.locDifFonte || ''; }
+    P = Object.assign(defaults(R, cod), keep); onLimiar(); saveParams(); buildForm(); render();
+    return;
+  }
+  if (e.target.type === 'text' && e.target.id !== 'p-ente') { var v = parseBR(e.target.value); var dec = e.target.id === 'p-anoAlvo' ? 'ano' : /^f-/.test(e.target.id) ? 3 : (/nse|drec/.test(e.target.id) ? 6 : 2); if (ok(v)) e.target.value = fmtIn(v, dec); }
+});
+
+// ---------- início: exemplo ----------
+try {
+  R = JSON.parse(document.getElementById('sampleData').textContent);
+  isSample = true; P = defaults(R);
+  buildForm(); render();
+  setStatus('Mostrando o exemplo de Marechal Deodoro (AL). Anexe um zip para gerar o relatório do seu município.', 'sample');
+} catch (e) { setStatus('Anexe o zip do Educacenso para começar.'); }
+loadBase().then(function () {
+  if (R && !touched) { P = isSample ? defaults(R) : loadParams(R); onLimiar(); buildForm(); render(); }
+}).catch(function () {
+  var h = document.getElementById('enteHint'); if (h) h.textContent = 'A base nacional não carregou: preencha os valores oficiais e da previsão à mão.';
+});
+})();
+</script>
+
+</body></html>

@@ -227,3 +227,20 @@ def test_licenca_livre():
     from fundeb_core.brasoes import licenca_livre
     assert licenca_livre("Public domain") and licenca_livre("CC0") and licenca_livre("CC BY-SA 3.0") and licenca_livre("CC BY 4.0")
     assert not licenca_livre("Consultar a página de origem") and not licenca_livre("Não informada pelo acervo")
+
+
+def test_conferencia_fundeb_sem_dependencia_externa():
+    """A Conferência Fundeb vai para conferencia/ com as bibliotecas e as bases junto; nada é carregado de fora."""
+    pasta = RAIZ / "web" / "conferencia"
+    html = (pasta / "index.html").read_text(encoding="utf-8")
+    assert not re.search(r'(src|href)\s*=\s*"https?://', html)
+    assert "fonts.googleapis" not in html and "@import" not in html
+    for f in re.findall(r'<script src="([^"]+)"', html):
+        assert (pasta / f).is_file(), f
+    for f in re.findall(r"fetch\('([^']+)'", html):
+        assert (pasta / f).is_file(), f
+        json.loads((pasta / f).read_text(encoding="utf-8"))
+    assert 'href="../"' in html                      # volta ao portal
+    assert "a.download = o.filename" in html         # fora do claude.ai, baixa direto pelo navegador
+    cfg = json.loads((RAIZ / "config" / "sistemas.json").read_text(encoding="utf-8"))
+    assert any(s["id"] == "conferencia" and s["url"] == "conferencia/" for s in cfg["sistemas"])

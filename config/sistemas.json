@@ -3,7 +3,7 @@
   "titulo": "Fundeb integrado",
   "subtitulo": "Cadastro único de entes e acesso aos sistemas de acompanhamento do Fundeb (Lei nº 14.113/2020)",
   "url_publica": "https://andersonwesney-lgtm.github.io/fundeb-unificado/",
-  "fase": "Fase 1 — portal: cadastro único de entes com brasão e procedência, botões de acesso aos sistemas, parâmetro de URL comum e ligações entre os sistemas. Nenhum valor financeiro é calculado ou republicado aqui.",
+  "fase": "Fase 1 — portal: cadastro único de entes com brasão e procedência, botões de acesso aos sistemas, parâmetro de URL comum e ligações entre os sistemas. Nenhum valor financeiro é calculado ou republicado no cadastro. A Conferência Fundeb calcula a previsão no seu navegador, a partir do zip do Educacenso que você anexar.",
   "atalhos": [
    {
     "texto": "Painel SIOPE e Fundeb",
@@ -14,6 +14,11 @@
     "texto": "Fundeb 2027 em Números",
     "url": "https://claude.ai/artifact/Ck5kBM9p7PLBPieV3MhJBL",
     "detalhe": "Censo 2026 · previsão de repasse 2027"
+   },
+   {
+    "texto": "Conferência Fundeb",
+    "url": "conferencia/",
+    "detalhe": "Relatório técnico de conferência da previsão do Fundeb 2027 a partir do zip do Educacenso"
    }
   ]
  },
@@ -70,6 +75,20 @@
    "periodo": "série 2013–2025; ano de referência 2025 (Censo Escolar 2025 e população estimada de 2025)",
    "atualizacao": "anual, quando sai nova Sinopse do INEP ou nova estimativa no TabNet",
    "acesso": "aba do painel Fundeb 2027 publicado no claude.ai"
+  },
+  {
+   "id": "conferencia",
+   "nome": "Conferência Fundeb",
+   "pergunta": "A previsão do Fundeb 2027 confere com as matrículas da rede? Relatório técnico a partir das listas do Educacenso (turmas, alunos e profissionais).",
+   "url": "conferencia/",
+   "link_ente": "conferencia/",
+   "aceita_ente_no_link": false,
+   "instrucao": "Anexe o zip do Educacenso da rede de {nome_painel}. O ente é reconhecido pelo código IBGE {id_fundeb}; se não for, escolha-o em “Ente (base nacional)”.",
+   "instrucao_estadual": "Anexe o zip do Educacenso da rede estadual ({uf}) e escolha-a em “Ente (base nacional)” (código {id_fundeb}).",
+   "referencia": "Portaria Interministerial MEC/MF nº 14/2025 (oficial 2026); Fundeb 2027 em Números (Censo Escolar 2026 preliminar, DOU); Res. CIF nº 5/2024 (fatores de ponderação); listas do Educacenso anexadas",
+   "periodo": "Censo Escolar 2026 → exercício de repasse 2027 (estimativa; não é valor oficial de repasse)",
+   "atualizacao": "manual, por nova versão da Conferência Fundeb (arquivos em web/conferencia/)",
+   "acesso": "página pública deste portal; o zip é lido no navegador e não é enviado a nenhum servidor"
   }
  ],
  "brasoes": {
