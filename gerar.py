@@ -37,6 +37,8 @@ def gerar(brutos: Path, saida: Path, raiz: Path = RAIZ) -> dict:
     (saida / "dados").mkdir(parents=True)
     for f in ("index.html", "portal.js", "estilo.css", "logo-techplayedu-roxo.png", "logo-techplayedu-amarelo.png"):
         shutil.copy2(raiz / "web" / f, saida / f)
+    # Conferência Fundeb: página própria em conferencia/, roda no navegador (o zip do Educacenso não sai do computador)
+    shutil.copytree(raiz / "web" / "conferencia", saida / "conferencia")
 
     bcfg = config["brasoes"]
     resumo_brasoes = montar_brasoes(raiz / bcfg["pasta"], cad, bcfg["publicar"], saida / "dados" / "brasoes")
