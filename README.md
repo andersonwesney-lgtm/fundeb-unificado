@@ -4,6 +4,7 @@ Portal que unifica o acompanhamento do Fundeb (Lei nº 14.113/2020) **sem altera
 
 * **Painel SIOPE e Fundeb** — <https://andersonwesney-lgtm.github.io/painel-siope-fundeb/> (repositório `painel-siope-fundeb`);
 * **Fundeb 2027 em números** e **Demanda reprimida 0 a 5 anos** — painel publicado no claude.ai.
+* **Conferência Fundeb** — relatório técnico de conferência da previsão do Fundeb 2027 a partir do zip do Educacenso, publicado neste portal em <https://andersonwesney-lgtm.github.io/fundeb-unificado/conferencia/>.
 
 Publicado em <https://andersonwesney-lgtm.github.io/fundeb-unificado/>.
 
@@ -39,8 +40,17 @@ Publicado em <https://andersonwesney-lgtm.github.io/fundeb-unificado/>.
   * o painel Fundeb 2027 não aceita o ente no endereço, e alterá-lo está fora do escopo. Por isso, o cartão diz qual UF e qual município escolher.
 * **Período e fonte** de cada sistema visíveis no cartão.
 
+## Conferência Fundeb (`web/conferencia/`)
+
+Trazida do painel "Conferência Fundeb" do claude.ai (versão de 02/12/2026) e publicada como página do portal, com botão no topo e cartão na ficha do ente.
+
+* Roda inteira no navegador: o zip do Educacenso (turmas, alunos e profissionais) é lido no computador de quem usa e não é enviado a nenhum servidor.
+* Bases nacionais junto da página: `base-municipios.json` (oficial 2026 pela Portaria Interministerial MEC/MF nº 14/2025 e previsão 2027 do Fundeb em Números) e `base-segmentos.json` (matrículas por segmento). Para atualizar, troque os arquivos da pasta.
+* As bibliotecas (JSZip 3.10.1, SheetJS 0.18.5, jsPDF 2.5.1, jsPDF-AutoTable 3.8.2) ficam em `web/conferencia/vendor/`, como o resto do portal, que não carrega nada de fora. Pelo mesmo motivo, a página usa as fontes do sistema em vez da IBM Plex.
+* Fora do claude.ai, os botões de download (HTML, Word, Word ABNT, PDF ABNT e planilhas) baixam direto pelo navegador.
+
 **O que esta versão não faz:**
-* Nenhum valor financeiro (VAAF, VAAT, VAAR, coeficientes, situação de obrigações) é calculado ou republicado nesta fase.
+* Nenhum valor financeiro (VAAF, VAAT, VAAR, coeficientes, situação de obrigações) é calculado ou republicado pelo cadastro nesta fase. A única exceção é a Conferência Fundeb, que calcula no navegador a partir do zip que o usuário anexa.
 * A aba "Oportunidades de consultoria" não é publicada aqui.
 
 ## Publicação
